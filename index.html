@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>CBT Latihan OSN SD IPS Tingkat Provinsi</title>
+    <style>
+        /* =====================================================================
+           100% SELF-CONTAINED CSS (TANPA CDN EKSTERNAL)
+           Kompatibel penuh di WhatsApp WebView, Android HTML Viewer, iOS Safari,
+           iPadOS, Android Chrome, macOS, Windows, baik online maupun offline.
+           ===================================================================== */
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-muted: #f1f5f9;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-main: #1e293b;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --primary-border: #c7d2fe;
+            --success: #059669;
+            --success-hover: #047857;
+            --success-soft: #ecfdf5;
+            --success-border: #a7f3d0;
+            --warning: #d97706;
+            --warning-soft: #fffbeb;
+            --warning-border: #fde68a;
+            --danger: #e11d48;
+            --danger-soft: #fff1f2;
+            --danger-border: #fecdd3;
+            --purple-soft: #f3e8ff;
+            --purple-text: #7e22ce;
+            --blue-soft: #eff6ff;
+            --blue-border: #bfdbfe;
+            --blue-text: #1e40af;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        button, a, select, input {
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        /* Mencegah auto-zoom di iPhone/iPad Safari saat fokus input/select */
+        input, select {
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Banner Peringatan jika dibuka di Pratinjau WA yang memblokir JavaScript */
+        #js-warning-banner {
+            background: #fef3c7;
+            color: #92400e;
+            border-bottom: 2px solid #f59e0b;
+            padding: 14px 16px;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        #js-warning-banner strong {
+            color: #78350f;
+        }
+
+        /* ==================== START SCREEN ==================== */
+        #view-start {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .start-card {
+            width: 100%;
+            max-width: 760px;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 55%, #312e81 100%);
+            color: #ffffff;
+            padding: 28px 24px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-desc {
+            margin: 10px 0 0;
+            font-size: 14px;
+            color: #dbeafe;
+            max-width: 620px;
+        }
+
+        .start-body {
+            padding: 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .info-icon.blue { background: #dbeafe; color: #1d4ed8; }
+        .info-icon.indigo { background: #e0e7ff; color: #4338ca; }
+        .info-icon.emerald { background: #d1fae5; color: #047857; }
+
+        .info-label { margin: 0; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .info-val { margin: 2px 0 0; font-size: 15px; font-weight: 800; color: var(--text-main); }
+        .info-sub { margin: 1px 0 0; font-size: 12px; color: var(--text-muted); }
+
+        .guide-box {
+            background: var(--warning-soft);
+            border: 1px solid var(--warning-border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            margin-bottom: 22px;
+        }
+
+        .guide-title {
+            margin: 0 0 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #78350f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13px;
+            color: #92400e;
+        }
+        .guide-list li {
+            margin-bottom: 6px;
+        }
+        .guide-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .form-select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 14px 44px 14px 16px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--text-muted);
+            display: flex;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+        .btn-lg {
+            padding: 15px 22px;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+        }
+        .btn-success:hover { background: var(--success-hover); }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-strong);
+        }
+        .btn-outline:hover { background: var(--bg-muted); }
+
+        .btn-flag-active {
+            background: #fef3c7;
+            color: #78350f;
+            border: 1.5px solid #f59e0b;
+        }
+
+        .btn-soft {
+            background: var(--bg-muted);
+            color: var(--text-main);
+        }
+        .btn-soft:hover { background: #e2e8f0; }
+
+        /* ==================== EXAM SCREEN ==================== */
+        #view-exam {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exam-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exam-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+        .brand-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .brand-sub {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .timer-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            color: var(--primary-hover);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .timer-pill.danger {
+            background: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-muted);
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        .exam-layout {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .q-header {
+            padding: 16px 20px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .badge-indigo { background: var(--primary-soft); color: var(--primary-hover); }
+        .badge-purple { background: var(--purple-soft); color: var(--purple-text); }
+        .badge-slate { background: #e2e8f0; color: #334155; }
+        .badge-emerald { background: #d1fae5; color: #047857; }
+        .badge-rose { background: #ffe4e6; color: #be123c; }
+        .badge-dark { background: #1e293b; color: #ffffff; border-radius: 8px; }
+
+        .q-counter {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .q-body {
+            padding: 20px;
+        }
+
+        .q-content {
+            font-size: 16px;
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+        .q-content p {
+            margin: 0 0 12px;
+        }
+        .q-content p:last-child {
+            margin-bottom: 0;
+        }
+        .q-content ol {
+            margin: 10px 0 12px;
+            padding-left: 20px;
+            color: var(--text-sub);
+        }
+        .q-content ol li {
+            margin-bottom: 6px;
+        }
+
+        /* Tabel Soal */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin: 12px 0;
+        }
+
+        .q-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: #ffffff;
+            text-align: left;
+        }
+        .q-table th {
+            background: var(--bg-muted);
+            color: var(--text-main);
+            font-weight: 700;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .q-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .q-table tr:last-child td {
+            border-bottom: none;
+        }
+        .q-table th + th, .q-table td + td {
+            border-left: 1px solid var(--border);
+        }
+        .q-table .col-no {
+            width: 48px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .q-table .col-half {
+            width: 50%;
+        }
+
+        /* Pilihan Jawaban PG */
+        .q-answer-area {
+            margin-top: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            background: #ffffff;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .option-btn:hover {
+            border-color: #a5b4fc;
+            background: #f8fafc;
+        }
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option-key {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--bg-muted);
+            color: var(--text-sub);
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .option-btn.selected .option-key {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .option-text {
+            font-size: 15px;
+            line-height: 1.45;
+            padding-top: 4px;
+        }
+        .option-btn.selected .option-text {
+            font-weight: 600;
+            color: #1e1b4b;
+        }
+
+        /* Input Isian Singkat */
+        .short-input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .short-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+        .short-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        .short-hint {
+            margin: 8px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Footer Tombol Soal */
+        .q-footer {
+            padding: 16px 20px;
+            background: var(--bg-page);
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Panel Navigasi Desktop */
+        .desktop-nav {
+            display: none;
+        }
+
+        .nav-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+        }
+
+        .nav-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .nav-card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .nav-scroll {
+            max-height: 52vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .nav-sec {
+            margin-bottom: 16px;
+        }
+        .nav-sec-title {
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+        }
+
+        .nav-num-btn {
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-muted);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-num-btn.answered {
+            background: #10b981;
+            border-color: #059669;
+            color: #ffffff;
+        }
+        .nav-num-btn.flagged {
+            background: #fbbf24;
+            border-color: #d97706;
+            color: #451a03;
+        }
+        .nav-num-btn.current {
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+            font-weight: 800;
+        }
+
+        .nav-legend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 0 16px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .dot-green { background: #10b981; }
+        .dot-amber { background: #fbbf24; }
+        .dot-slate { background: #e2e8f0; }
+
+        /* Mobile Drawer */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .drawer-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+        }
+        .drawer-panel {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 340px;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+        }
+        .drawer-head {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        .drawer-foot {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-page);
+        }
+
+        /* ==================== RESULT SCREEN ==================== */
+        #view-result {
+            flex: 1;
+            padding: 20px 16px 40px;
+        }
+
+        .result-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .result-hero {
+            background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 55%, #312e81 100%);
+            color: #ffffff;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .score-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 16px 20px;
+            align-self: flex-start;
+        }
+
+        .score-main {
+            text-align: center;
+        }
+        .score-label {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #dbeafe;
+        }
+        .score-number {
+            margin: 2px 0 0;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .score-divider {
+            width: 1px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .score-stats p {
+            margin: 4px 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .result-body {
+            padding: 24px;
+        }
+
+        .section-heading {
+            margin: 0 0 12px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .topic-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+        .topic-name {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+        .topic-nums {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .topic-score {
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .topic-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .topic-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        .tips-box {
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .tips-title {
+            margin: 0 0 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #312e81;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tips-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13px;
+            color: #1e1b4b;
+        }
+        .tips-list li {
+            margin-bottom: 5px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .filter-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--bg-muted);
+            color: var(--text-sub);
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border-left-width: 5px;
+        }
+        .review-card.is-correct { border-left-color: #10b981; }
+        .review-card.is-wrong { border-left-color: #f43f5e; }
+        .review-card.is-empty { border-left-color: #94a3b8; }
+
+        .review-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .review-opt {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .review-opt.opt-key {
+            border-color: #34d399;
+            background: var(--success-soft);
+            color: #064e3b;
+            font-weight: 600;
+        }
+        .review-opt.opt-wrong {
+            border-color: #fb7185;
+            background: var(--danger-soft);
+            color: #881337;
+            font-weight: 600;
+        }
+        .opt-tag {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .opt-tag.key { background: #a7f3d0; color: #065f46; }
+        .opt-tag.correct { background: #059669; color: #ffffff; }
+        .opt-tag.wrong { background: #fecdd3; color: #9f1239; }
+
+        .short-compare {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .short-compare-box {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+        }
+        .short-compare-box.good { background: var(--success-soft); border-color: #6ee7b7; }
+        .short-compare-box.bad { background: var(--danger-soft); border-color: #fda4af; }
+
+        .explanation-box {
+            margin-top: 16px;
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .explanation-title {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--blue-text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .explanation-text {
+            margin: 0;
+            font-size: 14px;
+            color: #1e3a8a;
+            line-height: 1.6;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+        .modal-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .modal-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .modal-icon.info { background: #e0e7ff; color: #4338ca; }
+        .modal-icon.warning { background: #fef3c7; color: #d97706; }
+        .modal-icon.success { background: #d1fae5; color: #059669; }
+        .modal-title {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .modal-body {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.55;
+        }
+        .modal-body p {
+            margin: 0 0 6px;
+        }
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+        @media (min-width: 640px) {
+            .hero-banner { padding: 36px 36px; }
+            .hero-title { font-size: 30px; }
+            .start-body { padding: 32px 36px; }
+            .info-grid { grid-template-columns: repeat(3, 1fr); }
+            .q-body { padding: 28px; }
+            .topic-grid { grid-template-columns: repeat(2, 1fr); }
+            .short-compare { grid-template-columns: repeat(2, 1fr); }
+            .result-hero {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 32px;
+            }
+            .filter-bar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .exam-layout {
+                grid-template-columns: 1fr 340px;
+                gap: 24px;
+            }
+            .desktop-nav {
+                display: block;
+                position: sticky;
+                top: 84px;
+            }
+            #btn-mobile-nav {
+                display: none !important;
+            }
+            .topic-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            .result-card, .review-card { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner ini otomatis disembunyikan oleh JavaScript saat halaman berjalan normal.
+         Jika dibuka di pratinjau bawaan WhatsApp (iOS QuickLook / HTML Viewer terbatas) yang
+         memblokir JavaScript, siswa akan langsung melihat panduan untuk membukanya di Chrome/Safari. -->
+    <div id="js-warning-banner">
+        <strong>Info Penting:</strong> Pratinjau bawaan WhatsApp memblokir fitur interaktif ujian.
+        Ketuk ikon <strong>Bagikan (Share)</strong> atau <strong>titik tiga (⋮)</strong> di pojok layar, lalu pilih
+        <strong>Buka di Chrome / Safari</strong> agar soal CBT dapat dikerjakan dengan lancar.
+    </div>
+
+    <!-- ==================== VIEW 1: HALAMAN MULAI ==================== -->
+    <main id="view-start">
+        <div class="start-card">
+            <div class="hero-banner">
+                <div class="hero-pill">
+                    <span>★</span>
+                    <span>Simulasi CBT OSN SD</span>
+                </div>
+                <h1 class="hero-title">Paket Soal Latihan OSN SD IPS Tingkat Provinsi</h1>
+                <p class="hero-desc">
+                    Latihan terstruktur mengikuti format OSN IPS Provinsi: Geografi &amp; Sumber Daya Alam, Sosial &amp; Budaya, ASEAN &amp; Ekonomi, serta Sejarah.
+                </p>
+            </div>
+
+            <div class="start-body">
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-icon blue">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="info-label">Jumlah Soal</p>
+                            <p class="info-val">50 Soal</p>
+                            <p class="info-sub">40 PG &amp; 10 Isian</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-icon indigo">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="info-label">Alokasi Waktu</p>
+                            <p class="info-val">90 Menit</p>
+                            <p class="info-sub">Timer otomatis</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-icon emerald">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="info-label">Sistem Penilaian</p>
+                            <p class="info-val">Skor &amp; Bahas</p>
+                            <p class="info-sub">Setelah selesai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-box">
+                    <h2 class="guide-title">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Petunjuk Pengerjaan CBT
+                    </h2>
+                    <ul class="guide-list">
+                        <li>Kerjakan seluruh <strong>40 Soal Pilihan Jamak (Bagian A)</strong> dan <strong>10 Soal Isian Singkat (Bagian B)</strong> sampai selesai.</li>
+                        <li>Gunakan tombol <strong>Ragu-ragu</strong> untuk menandai soal yang ingin diperiksa kembali sebelum dikumpulkan.</li>
+                        <li>Kunci jawaban, skor akhir, analisis per materi, dan <strong>pembahasan lengkap</strong> akan ditampilkan secara otomatis setelah kamu menekan tombol <strong>Selesai &amp; Kumpulkan</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="input-student-name" class="form-label">
+                        Pilih Nama Siswa <span style="color:#e11d48;">*</span>
+                    </label>
+                    <div class="select-wrap">
+                        <select id="input-student-name" class="form-select">
+                            <option value="" disabled selected>-- Pilih Nama Siswa --</option>
+                            <option value="ADEEVA MAISYAA AZ ZAHRA">ADEEVA MAISYAA AZ ZAHRA</option>
+                            <option value="SWENZKA PREVIA P.">SWENZKA PREVIA P.</option>
+                        </select>
+                        <div class="select-arrow">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-start-exam" class="btn btn-primary btn-block btn-lg">
+                    <span>Mulai Mengerjakan Ujian</span>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== VIEW 2: HALAMAN UJIAN ==================== -->
+    <div id="view-exam" class="hidden">
+        <header class="exam-header">
+            <div class="exam-header-inner">
+                <div class="brand-wrap">
+                    <div class="brand-logo">OSN</div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">OSN SD IPS Provinsi</h1>
+                        <p id="exam-student-info" class="brand-sub"></p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div id="timer-badge" class="timer-pill">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span id="timer-display">90:00</span>
+                    </div>
+
+                    <button type="button" id="btn-mobile-nav" class="btn btn-soft" style="padding: 8px 12px; font-size: 13px;">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <span>Daftar Soal</span>
+                    </button>
+                </div>
+            </div>
+            <div class="progress-track">
+                <div id="exam-progress-bar" class="progress-fill"></div>
+            </div>
+        </header>
+
+        <div class="exam-layout">
+            <section>
+                <div class="question-card">
+                    <div class="q-header">
+                        <div class="badge-group">
+                            <span id="q-section-badge" class="badge badge-indigo">Bagian A • Pilihan Jamak</span>
+                            <span id="q-topic-badge" class="badge badge-slate">Geografi &amp; SDA</span>
+                        </div>
+                        <span id="q-counter-text" class="q-counter">Soal A.1 (1 / 50)</span>
+                    </div>
+
+                    <div class="q-body">
+                        <div id="q-content" class="q-content"></div>
+                        <div id="q-answer-area" class="q-answer-area"></div>
+                    </div>
+
+                    <div class="q-footer">
+                        <button type="button" id="btn-prev" class="btn btn-outline">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" id="btn-flag" class="btn btn-outline">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z"/></svg>
+                            <span id="btn-flag-text">Ragu-ragu</span>
+                        </button>
+
+                        <button type="button" id="btn-next" class="btn btn-primary">
+                            <span id="btn-next-text">Selanjutnya</span>
+                            <svg id="btn-next-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="desktop-nav">
+                <div class="nav-card">
+                    <div class="nav-card-head">
+                        <h2 class="nav-card-title">Navigasi Soal</h2>
+                        <span id="nav-answered-count" class="badge badge-emerald">0 / 50 Dijawab</span>
+                    </div>
+
+                    <div id="desktop-nav-container" class="nav-scroll"></div>
+
+                    <div class="nav-legend">
+                        <span class="legend-item"><span class="dot dot-green"></span> Dijawab</span>
+                        <span class="legend-item"><span class="dot dot-amber"></span> Ragu</span>
+                        <span class="legend-item"><span class="dot dot-slate"></span> Belum</span>
+                    </div>
+
+                    <button type="button" id="btn-submit-desktop" class="btn btn-success btn-block">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Selesai &amp; Kumpulkan</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="drawer-overlay hidden">
+        <div id="mobile-nav-backdrop" class="drawer-backdrop"></div>
+        <div class="drawer-panel">
+            <div class="drawer-head">
+                <div>
+                    <h2 style="margin:0; font-size:16px; font-weight:800;">Daftar Nomor Soal</h2>
+                    <p id="mobile-nav-count" style="margin:2px 0 0; font-size:12px; color:#64748b;">0 / 50 Dijawab</p>
+                </div>
+                <button type="button" id="btn-close-mobile-nav" class="btn btn-soft" style="padding:8px;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="mobile-nav-container" class="drawer-body"></div>
+            <div class="drawer-foot">
+                <div class="nav-legend" style="border-top:none; padding-top:0;">
+                    <span class="legend-item"><span class="dot dot-green"></span> Dijawab</span>
+                    <span class="legend-item"><span class="dot dot-amber"></span> Ragu</span>
+                    <span class="legend-item"><span class="dot dot-slate"></span> Belum</span>
+                </div>
+                <button type="button" id="btn-submit-mobile" class="btn btn-success btn-block">
+                    Selesai &amp; Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VIEW 3: HALAMAN HASIL & PEMBAHASAN ==================== -->
+    <div id="view-result" class="hidden">
+        <div class="result-container">
+            <div class="result-card">
+                <div class="result-hero">
+                    <div>
+                        <span class="hero-pill" style="margin-bottom:10px;">Hasil Ujian CBT OSN SD IPS</span>
+                        <h1 id="res-student-name" style="margin:0; font-size:26px; font-weight:800;">Nama Siswa</h1>
+                        <p id="res-student-meta" style="margin:6px 0 0; font-size:14px; color:#dbeafe;"></p>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-main">
+                            <p class="score-label">Nilai Akhir</p>
+                            <p id="res-final-score" class="score-number">0</p>
+                            <p style="margin:2px 0 0; font-size:11px; color:#bfdbfe;">dari 100</p>
+                        </div>
+                        <div class="score-divider"></div>
+                        <div class="score-stats">
+                            <p style="color:#6ee7b7;">Benar: <span id="res-correct-count" style="color:#fff;">0</span> / 50</p>
+                            <p style="color:#fda4af;">Salah: <span id="res-wrong-count" style="color:#fff;">0</span></p>
+                            <p style="color:#e2e8f0;">Kosong: <span id="res-empty-count" style="color:#fff;">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-body">
+                    <h2 class="section-heading">Analisis Penguasaan per Bagian</h2>
+                    <div id="res-topic-breakdown" class="topic-grid"></div>
+
+                    <div class="tips-box">
+                        <h3 class="tips-title">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            Tips Singkat Menghadapi OSN IPS Provinsi
+                        </h3>
+                        <ol class="tips-list">
+                            <li>Kerjakan soal hitungan dan peta lebih dulu karena jawabannya pasti.</li>
+                            <li>Pada soal tabel Benar-Salah dan kombinasi, cari dulu pernyataan yang paling jelas salah, lalu coret opsi yang memuatnya.</li>
+                            <li>Waspadai kata mutlak: <em>selalu, tidak pernah, satu-satunya, hanya</em>.</li>
+                            <li>Hafalkan pasangan tokoh-wilayah-peristiwa dan komite-bidang-kedudukan sebagai satu paket.</li>
+                        </ol>
+                    </div>
+
+                    <div class="result-actions no-print">
+                        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <button type="button" onclick="window.print()" class="btn btn-outline">
+                                Cetak / Simpan PDF
+                            </button>
+                            <button type="button" id="btn-retake" class="btn btn-primary">
+                                Ulangi Latihan
+                            </button>
+                        </div>
+                        <a href="#pembahasan-section" style="font-size:14px; font-weight:700; color:#4f46e5; text-decoration:none;">
+                            Lihat Pembahasan Lengkap ↓
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <section id="pembahasan-section">
+                <div class="filter-bar no-print">
+                    <div>
+                        <h2 style="margin:0; font-size:18px; font-weight:800;">Kunci Jawaban &amp; Pembahasan</h2>
+                        <p style="margin:2px 0 0; font-size:13px; color:#64748b;">Pelajari pembahasan setiap soal untuk memperdalam pemahamanmu.</p>
+                    </div>
+                    <div id="review-filters" class="filter-pills">
+                        <button type="button" data-filter="all" class="filter-btn active">Semua (50)</button>
+                        <button type="button" data-filter="wrong" class="filter-btn">Salah / Kosong</button>
+                        <button type="button" data-filter="correct" class="filter-btn">Benar</button>
+                        <button type="button" data-filter="mcq" class="filter-btn">Pilihan Jamak</button>
+                        <button type="button" data-filter="short" class="filter-btn">Isian Singkat</button>
+                    </div>
+                </div>
+
+                <div id="review-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM MODAL (NO alert/confirm) ==================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-top">
+                <div id="modal-icon-wrapper" class="modal-icon info"></div>
+                <div>
+                    <h3 id="modal-title" class="modal-title">Konfirmasi</h3>
+                    <div id="modal-body" class="modal-body"></div>
+                </div>
+            </div>
+            <div id="modal-actions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script>
+        // Langsung sembunyikan banner peringatan karena JavaScript berjalan dengan baik
+        (function () {
+            var warn = document.getElementById("js-warning-banner");
+            if (warn) warn.style.display = "none";
+        })();
+
+        // =========================================================================
+        // 1. BANK SOAL LENGKAP (SESUAI LAMPIRAN PDF OSN SD IPS TINGKAT PROVINSI)
+        // =========================================================================
+        var QUESTIONS = [
+            // --- BAGIAN A: PILIHAN JAMAK (1-10: GEOGRAFI DAN SUMBER DAYA ALAM) ---
+            {
+                id: 1, displayNo: "A.1", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Sebuah kapal nelayan asing menangkap ikan tanpa izin pada jarak 150 mil laut dari garis pangkal Indonesia. Wilayah laut tempat kapal itu berada adalah ....</p>",
+                options: { A: "laut teritorial", B: "zona tambahan", C: "Zona Ekonomi Eksklusif", D: "laut bebas" },
+                answer: "C",
+                explanation: "Laut teritorial 12 mil, zona tambahan 24 mil, ZEE 200 mil dari garis pangkal. Jarak 150 mil berada di ZEE, tempat Indonesia punya hak berdaulat atas sumber daya. Laut bebas baru dimulai setelah batas ZEE."
+            },
+            {
+                id: 2, displayNo: "A.2", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Pasangkan provinsi dengan ibu kotanya!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th>Provinsi</th><th>Ibu kota</th></tr></thead><tbody>" +
+                    "<tr><td>(1) Sulawesi Tenggara</td><td>(A) Pontianak</td></tr>" +
+                    "<tr><td>(2) Nusa Tenggara Timur</td><td>(B) Sofifi</td></tr>" +
+                    "<tr><td>(3) Kalimantan Barat</td><td>(C) Kendari</td></tr>" +
+                    "<tr><td>(4) Maluku Utara</td><td>(D) Kupang</td></tr>" +
+                    "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                options: { A: "1A, 2B, 3C, dan 4D", B: "1C, 2D, 3A, dan 4B", C: "1C, 2A, 3D, dan 4B", D: "1B, 2D, 3A, dan 4C" },
+                answer: "B",
+                explanation: "Ibu kota: Sulawesi Tenggara–Kendari, NTT–Kupang, Kalimantan Barat–Pontianak, Maluku Utara–Sofifi."
+            },
+            {
+                id: 3, displayNo: "A.3", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Jarak dua kota yang sebenarnya adalah 75 km. Jika peta menggunakan skala 1 : 1.500.000, jarak kedua kota pada peta adalah ....</p>",
+                options: { A: "2 cm", B: "5 cm", C: "10 cm", D: "50 cm" },
+                answer: "B",
+                explanation: "75 km = 7.500.000 cm. Jarak di peta = 7.500.000 : 1.500.000 = 5 cm. Rumus: jarak peta = jarak sebenarnya : penyebut skala."
+            },
+            {
+                id: 4, displayNo: "A.4", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Perhatikan tabel berikut tentang wilayah pesisir!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                    "<tr><td class='col-no'>1</td><td>Sebagian penduduk bermata pencaharian sebagai nelayan</td></tr>" +
+                    "<tr><td class='col-no'>2</td><td>Daerah tersebut cocok untuk perkebunan teh</td></tr>" +
+                    "<tr><td class='col-no'>3</td><td>Terdapat tambak dan pelabuhan</td></tr>" +
+                    "<tr><td class='col-no'>4</td><td>Suhu udara rata-rata lebih panas dibanding wilayah pegunungan</td></tr>" +
+                    "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                options: { A: "S-B-B-S", B: "B-B-S-B", C: "S-S-B-B", D: "B-S-B-B" },
+                answer: "D",
+                explanation: "Pesisir: penduduk banyak nelayan (B), teh tumbuh di dataran tinggi (S), ada tambak dan pelabuhan (B), suhu lebih panas daripada pegunungan (B)."
+            },
+            {
+                id: 5, displayNo: "A.5", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Komodo di Nusa Tenggara Timur, anoa dan maleo di Sulawesi hidup di wilayah persebaran fauna ....</p>",
+                options: { A: "Asiatis", B: "Australis", C: "peralihan", D: "Arktik" },
+                answer: "C",
+                explanation: "Komodo (NTT), anoa dan maleo (Sulawesi) hidup di antara Garis Wallace dan Garis Weber/Lydekker, yaitu wilayah fauna peralihan."
+            },
+            {
+                id: 6, displayNo: "A.6", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Perhatikan pernyataan berikut tentang iklim Indonesia!</p>" +
+                    "<ol>" +
+                    "<li>(1) Indonesia beriklim tropis karena dekat dengan garis khatulistiwa</li>" +
+                    "<li>(2) Indonesia mengalami empat musim: semi, panas, gugur, dan dingin</li>" +
+                    "<li>(3) Angin muson memengaruhi pergantian musim hujan dan musim kemarau</li>" +
+                    "<li>(4) Angin muson barat membawa musim hujan</li>" +
+                    "<li>(5) Suhu rata-rata di Indonesia sangat ekstrem antarbulan</li>" +
+                    "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                options: { A: "(1), (2), dan (4)", B: "(2), (3), dan (5)", C: "(1), (2), dan (3)", D: "(1), (3), dan (4)" },
+                answer: "D",
+                explanation: "Pernyataan 2 salah karena Indonesia hanya punya dua musim (hujan dan kemarau). Pernyataan 5 salah karena suhu antarbulan relatif stabil. Pernyataan 1, 3, 4 benar."
+            },
+            {
+                id: 7, displayNo: "A.7", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Perhatikan pernyataan berikut!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                    "<tr><td>Indonesia termasuk negara yang rawan gempa bumi dan gunung api.</td><td>Indonesia terletak di pertemuan lempeng Eurasia, Indo-Australia, dan Pasifik.</td></tr>" +
+                    "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                options: {
+                    A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                    B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                    C: "pernyataan A benar, pernyataan B salah",
+                    D: "pernyataan A salah, pernyataan B benar"
+                },
+                answer: "A",
+                explanation: "Letak di pertemuan tiga lempeng menyebabkan aktivitas tektonik dan vulkanik, sehingga B menjelaskan A dan keduanya berhubungan."
+            },
+            {
+                id: 8, displayNo: "A.8", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Manfaat utama hutan mangrove bagi wilayah pesisir adalah ....</p>",
+                options: {
+                    A: "mempercepat abrasi pantai",
+                    B: "menyuburkan tanah pegunungan",
+                    C: "mencegah abrasi dan menjadi tempat berkembang biak biota laut",
+                    D: "menambah kadar garam di sungai"
+                },
+                answer: "C",
+                explanation: "Mangrove menahan gelombang dan mencegah abrasi, serta menjadi tempat pemijahan ikan, udang, dan kepiting."
+            },
+            {
+                id: 9, displayNo: "A.9", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Letak astronomis Indonesia adalah ....</p>",
+                options: {
+                    A: "6° LU – 11° LS dan 95° BT – 141° BT",
+                    B: "11° LU – 6° LS dan 95° BT – 141° BT",
+                    C: "6° LU – 11° LS dan 95° BB – 141° BB",
+                    D: "6° LS – 11° LU dan 141° BT – 95° BT"
+                },
+                answer: "A",
+                explanation: "Letak astronomis Indonesia: 6° LU – 11° LS dan 95° BT – 141° BT."
+            },
+            {
+                id: 10, displayNo: "A.10", section: "A", type: "mcq", topic: "Geografi & SDA",
+                html: "<p>Pada pukul 10.00 WIB di Jakarta, waktu di Jayapura (WIT) menunjukkan pukul ....</p>",
+                options: { A: "09.00", B: "11.00", C: "13.00", D: "12.00" },
+                answer: "D",
+                explanation: "WIB UTC+7, WIT UTC+9, selisih 2 jam. Pukul 10.00 WIB sama dengan 12.00 WIT."
+            },
+
+            // --- BAGIAN A: PILIHAN JAMAK (11-20: SOSIAL DAN BUDAYA) ---
+            {
+                id: 11, displayNo: "A.11", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Perhatikan tabel berikut tentang norma!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                    "<tr><td class='col-no'>1</td><td>Norma agama bersumber dari ajaran agama dan sanksinya diyakini datang dari Tuhan</td></tr>" +
+                    "<tr><td class='col-no'>2</td><td>Norma hukum dibuat oleh lembaga berwenang dan sanksinya tegas</td></tr>" +
+                    "<tr><td class='col-no'>3</td><td>Norma kesopanan memiliki sanksi berupa hukuman penjara</td></tr>" +
+                    "<tr><td class='col-no'>4</td><td>Norma kesusilaan bersumber dari hati nurani</td></tr>" +
+                    "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "S-S-B-B" },
+                answer: "A",
+                explanation: "Norma kesopanan sanksinya berupa celaan sosial, bukan hukuman penjara (S). Norma agama, hukum, dan kesusilaan benar."
+            },
+            {
+                id: 12, displayNo: "A.12", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Perhatikan pernyataan berikut!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                    "<tr><td>Dalam masyarakat majemuk sering terjadi konflik akibat perbedaan kepentingan.</td><td>Konflik selalu berakibat buruk dan tidak pernah membawa perubahan positif.</td></tr>" +
+                    "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                options: {
+                    A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                    B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                    C: "pernyataan A benar, pernyataan B salah",
+                    D: "pernyataan A salah, pernyataan B benar"
+                },
+                answer: "C",
+                explanation: "A benar. B salah karena kata \"selalu\" dan \"tidak pernah\": konflik dapat membawa perubahan positif bila dikelola (misalnya lewat akomodasi)."
+            },
+            {
+                id: 13, displayNo: "A.13", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Warga RT 05 bersama-sama memperbaiki jalan kampung yang rusak. Mereka membagi tugas dan mengumpulkan dana patungan. Perhatikan pernyataan berikut!</p>" +
+                    "<ol>" +
+                    "<li>(1) Kegiatan tersebut termasuk kerja sama</li>" +
+                    "<li>(2) Kegiatan tersebut bertujuan untuk kepentingan bersama</li>" +
+                    "<li>(3) Kegiatan tersebut adalah bentuk konflik antarwarga</li>" +
+                    "<li>(4) Kegiatan tersebut mencerminkan nilai gotong royong</li>" +
+                    "<li>(5) Kegiatan tersebut adalah bentuk persaingan</li>" +
+                    "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                options: { A: "(1), (3), dan (5)", B: "(1), (2), dan (4)", C: "(2), (3), dan (4)", D: "(3), (4), dan (5)" },
+                answer: "B",
+                explanation: "Memperbaiki jalan bersama adalah kerja sama untuk kepentingan bersama dan wujud gotong royong. Bukan konflik atau persaingan."
+            },
+            {
+                id: 14, displayNo: "A.14", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Pasangkan lembaga sosial dengan contoh kegiatannya!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th>Lembaga sosial</th><th>Contoh kegiatan</th></tr></thead><tbody>" +
+                    "<tr><td>(1) Keluarga</td><td>(A) Pasar tradisional dan koperasi</td></tr>" +
+                    "<tr><td>(2) Pendidikan</td><td>(B) Masjid, gereja, pura, dan vihara</td></tr>" +
+                    "<tr><td>(3) Ekonomi</td><td>(C) Sekolah dan madrasah</td></tr>" +
+                    "<tr><td>(4) Agama</td><td>(D) Orang tua mengasuh anak</td></tr>" +
+                    "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                options: { A: "1D, 2C, 3B, dan 4A", B: "1C, 2D, 3A, dan 4B", C: "1A, 2B, 3C, dan 4D", D: "1D, 2C, 3A, dan 4B" },
+                answer: "D",
+                explanation: "Keluarga–pengasuhan anak (D), pendidikan–sekolah (C), ekonomi–pasar dan koperasi (A), agama–tempat ibadah (B)."
+            },
+            {
+                id: 15, displayNo: "A.15", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Pasangan rumah adat dan daerah asalnya yang tepat adalah ....</p>",
+                options: {
+                    A: "Rumah Gadang – Sumatra Barat",
+                    B: "Tongkonan – Papua",
+                    C: "Honai – Sulawesi Selatan",
+                    D: "Joglo – Sumatra Utara"
+                },
+                answer: "A",
+                explanation: "Rumah Gadang: Sumatra Barat. Tongkonan: Toraja, Sulawesi Selatan. Honai: Papua. Joglo: Jawa Tengah."
+            },
+            {
+                id: 16, displayNo: "A.16", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Perhatikan pernyataan berikut tentang pendidikan sebagai lembaga sosial!</p>" +
+                    "<ol>" +
+                    "<li>(1) Mewariskan pengetahuan dan nilai budaya kepada generasi berikutnya</li>" +
+                    "<li>(2) Menjadi satu-satunya tempat sosialisasi anak</li>" +
+                    "<li>(3) Membentuk karakter dan keterampilan</li>" +
+                    "<li>(4) Membuka peluang mobilitas sosial</li>" +
+                    "<li>(5) Hanya berlangsung di dalam gedung sekolah</li>" +
+                    "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                options: { A: "(1), (2), dan (3)", B: "(1), (3), dan (4)", C: "(2), (4), dan (5)", D: "(3), (4), dan (5)" },
+                answer: "B",
+                explanation: "Pernyataan 2 salah (\"satu-satunya\") dan 5 salah (\"hanya\"). Pendidikan mewariskan budaya, membentuk karakter dan keterampilan, serta membuka mobilitas sosial."
+            },
+            {
+                id: 17, displayNo: "A.17", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Perhatikan tabel berikut tentang keberagaman bangsa Indonesia!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                    "<tr><td class='col-no'>1</td><td>Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu</td></tr>" +
+                    "<tr><td class='col-no'>2</td><td>Indonesia memiliki ratusan suku bangsa</td></tr>" +
+                    "<tr><td class='col-no'>3</td><td>Perbedaan suku harus dihilangkan agar bangsa bersatu</td></tr>" +
+                    "<tr><td class='col-no'>4</td><td>Sumpah Pemuda 1928 mengikrarkan satu tanah air, satu bangsa, dan satu bahasa</td></tr>" +
+                    "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "S-S-B-B" },
+                answer: "A",
+                explanation: "Pernyataan 3 salah: keberagaman tidak dihilangkan, tetapi dihormati dalam persatuan (Bhinneka Tunggal Ika)."
+            },
+            {
+                id: 18, displayNo: "A.18", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Tradisi Bau Nyale (menangkap cacing laut) dilaksanakan oleh masyarakat suku ....</p>",
+                options: { A: "Bali", B: "Sasak", C: "Bugis", D: "Dayak" },
+                answer: "B",
+                explanation: "Bau Nyale adalah tradisi suku Sasak di Lombok, NTB, dengan legenda Putri Mandalika."
+            },
+            {
+                id: 19, displayNo: "A.19", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Ketika banjir melanda desa tetangga, warga RW 03 mengumpulkan sembako dan pakaian untuk korban. Nilai yang paling tepat ditunjukkan oleh warga adalah ....</p>",
+                options: { A: "kemandirian", B: "kedisiplinan", C: "keadilan", D: "kesetiakawanan sosial" },
+                answer: "D",
+                explanation: "Membantu korban bencana menunjukkan kesetiakawanan atau solidaritas sosial."
+            },
+            {
+                id: 20, displayNo: "A.20", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                html: "<p>Pernyataan yang tepat tentang hak dan kewajiban adalah ....</p>",
+                options: {
+                    A: "hak harus didahulukan, kewajiban belakangan",
+                    B: "hak dan kewajiban harus dilaksanakan secara seimbang",
+                    C: "kewajiban tidak perlu dijalankan jika hak belum diterima",
+                    D: "hak dan kewajiban tidak saling berkaitan"
+                },
+                answer: "B",
+                explanation: "Hak dan kewajiban saling berkaitan dan harus seimbang."
+            },
+
+            // --- BAGIAN A: PILIHAN JAMAK (21-30: ASEAN DAN EKONOMI) ---
+            {
+                id: 21, displayNo: "A.21", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Sebuah negara ASEAN berbatasan darat dengan Myanmar, Laos, Kamboja, dan Malaysia, dengan ibu kota Bangkok. Salah satu komite kerja sama ekonomi ASEAN berkedudukan di negara tersebut. Komite yang dimaksud adalah ....</p>",
+                options: {
+                    A: "Committee on Trade and Tourism",
+                    B: "Committee on Finance and Banking",
+                    C: "Committee on Transportation and Communication",
+                    D: "Committee on Food, Agriculture, and Forestry"
+                },
+                answer: "B",
+                explanation: "Negara yang dimaksud adalah Thailand. Menurut kajian kerja sama ASEAN, Committee on Finance and Banking berkedudukan di Thailand. Pembagian ini bisa berbeda di buku pelajaran lain, jadi cocokkan dengan bahan ajar."
+            },
+            {
+                id: 22, displayNo: "A.22", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Perhatikan tabel berikut tentang ibu kota negara ASEAN!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                    "<tr><td class='col-no'>1</td><td>Hanoi adalah ibu kota Vietnam</td></tr>" +
+                    "<tr><td class='col-no'>2</td><td>Vientiane adalah ibu kota Kamboja</td></tr>" +
+                    "<tr><td class='col-no'>3</td><td>Naypyidaw adalah ibu kota Myanmar</td></tr>" +
+                    "<tr><td class='col-no'>4</td><td>Bandar Seri Begawan adalah ibu kota Brunei Darussalam</td></tr>" +
+                    "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "S-S-B-B" },
+                answer: "C",
+                explanation: "Vientiane adalah ibu kota Laos, bukan Kamboja (ibu kota Kamboja: Phnom Penh)."
+            },
+            {
+                id: 23, displayNo: "A.23", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Kompleks candi besar di Siem Reap dibangun pada abad ke-12 oleh Raja Suryawarman II, awalnya sebagai tempat ibadah Hindu dan kemudian menjadi tempat ibadah Buddha. Bangunan tersebut dikenal dengan nama ....</p>",
+                options: {
+                    A: "Angkor Wat di Kamboja",
+                    B: "Pagoda Shwedagon di Myanmar",
+                    C: "Borobudur di Indonesia",
+                    D: "Wat Arun di Thailand"
+                },
+                answer: "A",
+                explanation: "Angkor Wat di Siem Reap, Kamboja, dibangun Suryawarman II (abad ke-12)."
+            },
+            {
+                id: 24, displayNo: "A.24", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Perhatikan kegiatan berikut!</p>" +
+                    "<ol>" +
+                    "<li>(1) Pak Ahmad memanen kubis di lereng pegunungan</li>" +
+                    "<li>(2) Bu Sri menjemur ikan asin di pesisir</li>" +
+                    "<li>(3) Pak Budi memetik daun teh di perkebunan pada ketinggian 1.200 m dpl</li>" +
+                    "<li>(4) Pak Joko membajak sawah irigasi di dataran aluvial</li>" +
+                    "<li>(5) Bu Rina memanen kopi arabika di lereng gunung</li>" +
+                    "</ol><p>Kegiatan produksi masyarakat dataran tinggi adalah ....</p>",
+                options: { A: "(1), (2), dan (3)", B: "(2), (4), dan (5)", C: "(1), (3), dan (5)", D: "(3), (4), dan (5)" },
+                answer: "C",
+                explanation: "Kubis, teh, dan kopi arabika ditanam di dataran tinggi. Ikan asin di pesisir, sawah irigasi di dataran rendah."
+            },
+            {
+                id: 25, displayNo: "A.25", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Bu Siti membuat batik tulis di rumahnya, lalu menjual batik tersebut melalui toko daring. Pembeli dari kota lain membeli batik itu untuk dipakai sendiri. Kegiatan konsumsi pada teks tersebut adalah ....</p>",
+                options: {
+                    A: "membuat batik tulis",
+                    B: "menjual melalui toko daring",
+                    C: "membeli dan memakai batik",
+                    D: "mengirim batik melalui ekspedisi"
+                },
+                answer: "C",
+                explanation: "Konsumsi adalah menggunakan barang atau jasa, yaitu membeli dan memakai batik. Membuat adalah produksi, menjual dan mengirim adalah distribusi."
+            },
+            {
+                id: 26, displayNo: "A.26", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Salah satu manfaat kegiatan ekspor bagi suatu negara adalah ....</p>",
+                options: {
+                    A: "menambah beban utang negara",
+                    B: "menambah devisa dan membuka lapangan kerja",
+                    C: "menghentikan produksi dalam negeri",
+                    D: "menutup pasar bagi produk dalam negeri"
+                },
+                answer: "B",
+                explanation: "Ekspor menambah devisa, membuka pasar, dan menciptakan lapangan kerja."
+            },
+            {
+                id: 27, displayNo: "A.27", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Toko A menjual buku seharga Rp80.000 dengan diskon 25%. Toko B menjual buku yang sama seharga Rp62.000 tanpa diskon. Keputusan membeli yang tepat adalah ....</p>",
+                options: {
+                    A: "toko A karena harganya lebih murah Rp2.000",
+                    B: "toko B karena harganya lebih murah Rp18.000",
+                    C: "toko A karena harganya lebih murah Rp18.000",
+                    D: "toko A dan toko B karena harganya sama"
+                },
+                answer: "A",
+                explanation: "Harga toko A: 80.000 × 75% = Rp60.000. Toko B Rp62.000. Toko A lebih murah Rp2.000."
+            },
+            {
+                id: 28, displayNo: "A.28", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Pak Tono menerima gaji, membayar tagihan listrik, menabung sebagian gajinya di bank, dan mencatat harga barang dalam rupiah. Fungsi uang yang tepat berdasarkan narasi adalah sebagai ....</p>",
+                options: {
+                    A: "alat produksi, alat investasi, dan alat ukur",
+                    B: "alat tukar, penyimpan kekayaan, dan satuan hitung",
+                    C: "alat barter, alat pinjaman, dan alat produksi",
+                    D: "alat penyimpan barang, alat tukar, dan alat investasi"
+                },
+                answer: "B",
+                explanation: "Membayar gaji dan tagihan: alat tukar; menabung: penyimpan kekayaan; mencatat harga dalam rupiah: satuan hitung."
+            },
+            {
+                id: 29, displayNo: "A.29", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Sebuah pabrik mencoba dua kombinasi produksi. Kombinasi X menghasilkan 40 unit dengan biaya Rp3.000.000. Kombinasi Y menghasilkan 50 unit dengan biaya Rp3.500.000. Kombinasi yang lebih efisien adalah ....</p>",
+                options: {
+                    A: "kombinasi X karena biaya total lebih kecil",
+                    B: "kombinasi X karena hasil produksinya lebih sedikit",
+                    C: "kombinasi Y karena biaya total lebih besar",
+                    D: "kombinasi Y karena biaya per unit lebih murah"
+                },
+                answer: "D",
+                explanation: "X: 3.000.000 : 40 = Rp75.000 per unit. Y: 3.500.000 : 50 = Rp70.000 per unit. Y lebih efisien."
+            },
+            {
+                id: 30, displayNo: "A.30", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                html: "<p>Uang saku Dina Rp25.000. Kebutuhannya adalah buku tulis dan pulpen seharga Rp15.000, sedangkan keinginannya adalah mainan seharga Rp30.000. Tindakan yang tepat berdasarkan skala prioritas adalah ....</p>",
+                options: {
+                    A: "membeli mainan lebih dulu",
+                    B: "membeli ketiganya dengan berutang",
+                    C: "membeli buku tulis dan pulpen, lalu menabung sisanya",
+                    D: "menunda membeli buku tulis dan pulpen"
+                },
+                answer: "C",
+                explanation: "Skala prioritas mendahulukan kebutuhan (buku dan pulpen Rp15.000), sisa uang ditabung."
+            },
+
+            // --- BAGIAN A: PILIHAN JAMAK (31-40: SEJARAH) ---
+            {
+                id: 31, displayNo: "A.31", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Perhatikan pernyataan berikut!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                    "<tr><td>Fosil <em>Homo erectus</em> banyak ditemukan di Sangiran, Sragen, Jawa Tengah.</td><td>Situs Sangiran ditetapkan UNESCO sebagai warisan dunia pada tahun 1996.</td></tr>" +
+                    "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                options: {
+                    A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                    B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                    C: "pernyataan A benar, pernyataan B salah",
+                    D: "pernyataan A salah, pernyataan B benar"
+                },
+                answer: "A",
+                explanation: "Sangiran kaya fosil manusia purba, itulah yang mendasari penetapannya sebagai warisan dunia UNESCO (1996)."
+            },
+            {
+                id: 32, displayNo: "A.32", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Pasangan kerajaan dan tokoh atau peninggalannya yang tepat adalah ....</p>",
+                options: {
+                    A: "Kutai – Raja Purnawarman",
+                    B: "Tarumanagara – Raja Mulawarman",
+                    C: "Sriwijaya – Dapunta Hyang Sri Jayanasa",
+                    D: "Majapahit – Sanjaya"
+                },
+                answer: "C",
+                explanation: "Dapunta Hyang Sri Jayanasa disebut pada Prasasti Kedukan Bukit (683). Mulawarman: Kutai. Purnawarman: Tarumanagara. Sanjaya: Mataram Kuno."
+            },
+            {
+                id: 33, displayNo: "A.33", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Perhatikan pernyataan berikut tentang Kerajaan Majapahit!</p>" +
+                    "<ol>" +
+                    "<li>(1) Berpusat di Jawa Timur</li>" +
+                    "<li>(2) Mencapai puncak kejayaan pada masa Hayam Wuruk dan Mahapatih Gajah Mada</li>" +
+                    "<li>(3) Dipimpin oleh Raja Purnawarman</li>" +
+                    "<li>(4) Gajah Mada mengucapkan Sumpah Palapa untuk mempersatukan Nusantara</li>" +
+                    "<li>(5) Berdiri di Kalimantan Timur</li>" +
+                    "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                options: { A: "(1), (3), dan (5)", B: "(2), (3), dan (5)", C: "(1), (2), dan (4)", D: "(2), (4), dan (5)" },
+                answer: "C",
+                explanation: "Pernyataan 3 (Purnawarman) milik Tarumanagara. Pernyataan 5 salah, Majapahit berpusat di Jawa Timur."
+            },
+            {
+                id: 34, displayNo: "A.34", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Candi Prambanan dibangun pada abad ke-9 pada masa Rakai Pikatan dari Dinasti Sanjaya. Candi tersebut merupakan peninggalan yang bercorak agama ....</p>",
+                options: { A: "Hindu Siwa", B: "Buddha Mahayana", C: "Islam", D: "Kristen" },
+                answer: "A",
+                explanation: "Prambanan adalah candi Hindu Siwa. Candi Buddha Mahayana contohnya Borobudur."
+            },
+            {
+                id: 35, displayNo: "A.35", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Kerajaan Islam pertama di Pulau Jawa yang didirikan oleh Raden Patah adalah ....</p>",
+                options: { A: "Demak", B: "Banten", C: "Mataram Islam", D: "Cirebon" },
+                answer: "A",
+                explanation: "Demak (didirikan Raden Patah) adalah kerajaan Islam pertama di Jawa."
+            },
+            {
+                id: 36, displayNo: "A.36", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Perhatikan pernyataan berikut!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                    "<tr><td>Sunan Gunung Jati mendirikan pusat pemerintahan Islam di Cirebon dan Banten.</td><td>Sunan Ampel mendirikan Kesultanan Cirebon.</td></tr>" +
+                    "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                options: {
+                    A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                    B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                    C: "pernyataan A benar, pernyataan B salah",
+                    D: "pernyataan A salah, pernyataan B benar"
+                },
+                answer: "C",
+                explanation: "A benar: Sunan Gunung Jati (Syarif Hidayatullah) merintis pemerintahan Islam di Cirebon dan Banten. B salah: Sunan Ampel mendirikan pesantren di Ampel Denta, Surabaya."
+            },
+            {
+                id: 37, displayNo: "A.37", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Salah satu hak istimewa (<em>octrooi</em>) yang dimiliki VOC adalah ....</p>",
+                options: {
+                    A: "mencetak uang, memiliki tentara, dan menyatakan perang",
+                    B: "memilih presiden Belanda",
+                    C: "membentuk parlemen Hindia Belanda",
+                    D: "memungut pajak dari rakyat Belanda"
+                },
+                answer: "A",
+                explanation: "Hak octrooi VOC meliputi memiliki tentara, mencetak uang, dan menyatakan perang."
+            },
+            {
+                id: 38, displayNo: "A.38", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Perhatikan tabel berikut tentang Sistem Tanam Paksa!</p>" +
+                    "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                    "<tr><td class='col-no'>1</td><td>Diterapkan oleh Gubernur Jenderal Johannes van den Bosch pada tahun 1830</td></tr>" +
+                    "<tr><td class='col-no'>2</td><td>Petani diwajibkan menyediakan sebagian tanahnya (seperlima) untuk tanaman ekspor</td></tr>" +
+                    "<tr><td class='col-no'>3</td><td>Tidak menimbulkan penderitaan bagi rakyat</td></tr>" +
+                    "<tr><td class='col-no'>4</td><td>Dikritik oleh Multatuli melalui buku <em>Max Havelaar</em></td></tr>" +
+                    "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                options: { A: "S-B-B-S", B: "B-S-B-B", C: "S-S-B-B", D: "B-B-S-B" },
+                answer: "D",
+                explanation: "Pernyataan 3 salah: tanam paksa (1830) menyebabkan penderitaan dan kelaparan, dan dikritik Multatuli melalui Max Havelaar."
+            },
+            {
+                id: 39, displayNo: "A.39", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Perang Diponegoro (1825–1830) berakhir setelah Pangeran Diponegoro ....</p>",
+                options: {
+                    A: "gugur di medan perang",
+                    B: "ditangkap Belanda saat perundingan di Magelang",
+                    C: "menyerah di Batavia",
+                    D: "diasingkan ke Ambon sebelum perang dimulai"
+                },
+                answer: "B",
+                explanation: "Diponegoro ditangkap dengan tipu muslihat saat perundingan di Magelang (1830), lalu diasingkan ke Manado dan kemudian Makassar."
+            },
+            {
+                id: 40, displayNo: "A.40", section: "A", type: "mcq", topic: "Sejarah",
+                html: "<p>Peristiwa Rengasdengklok pada 16 Agustus 1945 bertujuan untuk ....</p>",
+                options: {
+                    A: "menyerahkan Soekarno-Hatta kepada Jepang",
+                    B: "menyusun naskah proklamasi",
+                    C: "mempersiapkan pembacaan proklamasi di Lapangan Ikada",
+                    D: "mendesak agar kemerdekaan segera diproklamasikan tanpa menunggu janji Jepang"
+                },
+                answer: "D",
+                explanation: "Golongan muda membawa Soekarno dan Hatta ke Rengasdengklok untuk mendesak proklamasi tanpa menunggu janji kemerdekaan dari Jepang."
+            },
+
+            // --- BAGIAN B: ISIAN SINGKAT (1-10) ---
+            {
+                id: 41, displayNo: "B.1", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Garis khayal 0° yang membagi bumi menjadi belahan utara dan selatan disebut ....</p>",
+                acceptedAnswers: ["khatulistiwa", "ekuator", "garis khatulistiwa", "garis ekuator"],
+                answerDisplay: "khatulistiwa (ekuator)",
+                explanation: "Khatulistiwa atau ekuator adalah lintang 0°."
+            },
+            {
+                id: 42, displayNo: "B.2", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Wilayah laut selebar 12 mil dari garis pangkal yang berada di bawah kedaulatan penuh negara disebut ....</p>",
+                acceptedAnswers: ["laut teritorial", "teritorial", "wilayah laut teritorial"],
+                answerDisplay: "laut teritorial",
+                explanation: "Laut teritorial adalah wilayah laut 12 mil dari garis pangkal."
+            },
+            {
+                id: 43, displayNo: "B.3", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Penanaman kembali hutan yang gundul disebut ....</p>",
+                acceptedAnswers: ["reboisasi"],
+                answerDisplay: "reboisasi",
+                explanation: "Reboisasi menanam kembali hutan gundul. Berbeda dengan penghijauan di lahan kritis non-hutan."
+            },
+            {
+                id: 44, displayNo: "B.4", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Peleburan dua budaya atau lebih menjadi budaya baru sehingga ciri khas asli kedua budaya hilang disebut ....</p>",
+                acceptedAnswers: ["asimilasi"],
+                answerDisplay: "asimilasi",
+                explanation: "Asimilasi meleburkan budaya hingga ciri asli hilang. Berbeda dengan akulturasi yang identitas aslinya tetap."
+            },
+            {
+                id: 45, displayNo: "B.5", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Pertukaran barang dengan barang tanpa menggunakan uang disebut ....</p>",
+                acceptedAnswers: ["barter"],
+                answerDisplay: "barter",
+                explanation: "Barter adalah tukar barang dengan barang tanpa uang."
+            },
+            {
+                id: 46, displayNo: "B.6", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Kegiatan memasukkan barang dari luar negeri ke dalam negeri disebut ....</p>",
+                acceptedAnswers: ["impor"],
+                answerDisplay: "impor",
+                explanation: "Impor adalah memasukkan barang dari luar negeri."
+            },
+            {
+                id: 47, displayNo: "B.7", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Deklarasi pendirian ASEAN pada 8 Agustus 1967 ditandatangani di kota ....</p>",
+                acceptedAnswers: ["bangkok", "kota bangkok"],
+                answerDisplay: "Bangkok",
+                explanation: "Deklarasi ASEAN ditandatangani di Bangkok (Deklarasi Bangkok)."
+            },
+            {
+                id: 48, displayNo: "B.8", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Prasasti berbentuk tiang batu peninggalan Kerajaan Kutai disebut ....</p>",
+                acceptedAnswers: ["yupa", "prasasti yupa"],
+                answerDisplay: "Yupa",
+                explanation: "Yupa adalah tiang batu peninggalan Kutai yang menyebut Raja Mulawarman."
+            },
+            {
+                id: 49, displayNo: "B.9", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Organisasi pergerakan nasional yang berdirinya diperingati sebagai Hari Kebangkitan Nasional (20 Mei) adalah ....</p>",
+                acceptedAnswers: ["boedi oetomo", "budi utomo"],
+                answerDisplay: "Boedi Oetomo",
+                explanation: "Boedi Oetomo (20 Mei 1908) menjadi dasar peringatan Hari Kebangkitan Nasional."
+            },
+            {
+                id: 50, displayNo: "B.10", section: "B", type: "short", topic: "Isian Singkat",
+                html: "<p>Naskah Proklamasi Kemerdekaan Indonesia diketik oleh ....</p>",
+                acceptedAnswers: ["sayuti melik", "sajuti melik"],
+                answerDisplay: "Sayuti Melik",
+                explanation: "Naskah proklamasi diketik oleh Sayuti Melik."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE & ELEMEN DOM
+        // =========================================================================
+        var TOTAL_DURATION_SECONDS = 90 * 60;
+
+        var state = {
+            studentName: "",
+            currentIndex: 0,
+            answers: {},
+            flagged: {},
+            remainingSeconds: TOTAL_DURATION_SECONDS,
+            timerInterval: null,
+            isFinished: false,
+            gradedResults: [],
+            activeReviewFilter: "all"
+        };
+
+        var el = {
+            viewStart: document.getElementById("view-start"),
+            viewExam: document.getElementById("view-exam"),
+            viewResult: document.getElementById("view-result"),
+
+            inputName: document.getElementById("input-student-name"),
+            btnStartExam: document.getElementById("btn-start-exam"),
+
+            examStudentInfo: document.getElementById("exam-student-info"),
+            timerBadge: document.getElementById("timer-badge"),
+            timerDisplay: document.getElementById("timer-display"),
+            progressBar: document.getElementById("exam-progress-bar"),
+
+            qSectionBadge: document.getElementById("q-section-badge"),
+            qTopicBadge: document.getElementById("q-topic-badge"),
+            qCounterText: document.getElementById("q-counter-text"),
+            qContent: document.getElementById("q-content"),
+            qAnswerArea: document.getElementById("q-answer-area"),
+
+            btnPrev: document.getElementById("btn-prev"),
+            btnFlag: document.getElementById("btn-flag"),
+            btnFlagText: document.getElementById("btn-flag-text"),
+            btnNext: document.getElementById("btn-next"),
+            btnNextText: document.getElementById("btn-next-text"),
+            btnNextIcon: document.getElementById("btn-next-icon"),
+
+            desktopNavContainer: document.getElementById("desktop-nav-container"),
+            navAnsweredCount: document.getElementById("nav-answered-count"),
+            btnSubmitDesktop: document.getElementById("btn-submit-desktop"),
+
+            mobileNavDrawer: document.getElementById("mobile-nav-drawer"),
+            mobileNavBackdrop: document.getElementById("mobile-nav-backdrop"),
+            mobileNavContainer: document.getElementById("mobile-nav-container"),
+            mobileNavCount: document.getElementById("mobile-nav-count"),
+            btnMobileNav: document.getElementById("btn-mobile-nav"),
+            btnCloseMobileNav: document.getElementById("btn-close-mobile-nav"),
+            btnSubmitMobile: document.getElementById("btn-submit-mobile"),
+
+            resStudentName: document.getElementById("res-student-name"),
+            resStudentMeta: document.getElementById("res-student-meta"),
+            resFinalScore: document.getElementById("res-final-score"),
+            resCorrectCount: document.getElementById("res-correct-count"),
+            resWrongCount: document.getElementById("res-wrong-count"),
+            resEmptyCount: document.getElementById("res-empty-count"),
+            resTopicBreakdown: document.getElementById("res-topic-breakdown"),
+            reviewFilters: document.getElementById("review-filters"),
+            reviewList: document.getElementById("review-list"),
+            btnRetake: document.getElementById("btn-retake"),
+
+            modalOverlay: document.getElementById("modal-overlay"),
+            modalIconWrapper: document.getElementById("modal-icon-wrapper"),
+            modalTitle: document.getElementById("modal-title"),
+            modalBody: document.getElementById("modal-body"),
+            modalActions: document.getElementById("modal-actions")
+        };
+
+        // =========================================================================
+        // 3. UTILITAS
+        // =========================================================================
+        function safeScrollTop() {
+            try {
+                window.scrollTo(0, 0);
+            } catch (e) {}
+        }
+
+        function padTwo(num) {
+            return num < 10 ? "0" + num : String(num);
+        }
+
+        function formatTime(totalSeconds) {
+            var mins = Math.floor(totalSeconds / 60);
+            var secs = totalSeconds % 60;
+            return padTwo(mins) + ":" + padTwo(secs);
+        }
+
+        function normalizeShortAnswer(text) {
+            return String(text || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function isAnswered(qId) {
+            var val = state.answers[qId];
+            return typeof val === "string" && val.trim().length > 0;
+        }
+
+        function getAnsweredCount() {
+            var count = 0;
+            for (var i = 0; i < QUESTIONS.length; i++) {
+                if (isAnswered(QUESTIONS[i].id)) count++;
+            }
+            return count;
+        }
+
+        function getFlaggedCount() {
+            var count = 0;
+            for (var key in state.flagged) {
+                if (state.flagged[key]) count++;
+            }
+            return count;
+        }
+
+        function escapeHtml(str) {
+            var div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function showModal(opts) {
+            var iconType = opts.iconType || "info";
+            var svgs = {
+                info: "<svg width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>",
+                warning: "<svg width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'/></svg>",
+                success: "<svg width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>"
+            };
+
+            el.modalIconWrapper.className = "modal-icon " + iconType;
+            el.modalIconWrapper.innerHTML = svgs[iconType] || svgs.info;
+            el.modalTitle.textContent = opts.title || "Konfirmasi";
+            el.modalBody.innerHTML = opts.bodyHtml || "";
+            el.modalActions.innerHTML = "";
+
+            var buttons = opts.buttons || [];
+            for (var i = 0; i < buttons.length; i++) {
+                (function (btnCfg) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.textContent = btnCfg.label;
+                    b.className = btnCfg.className || "btn btn-primary";
+                    b.addEventListener("click", function () {
+                        closeModal();
+                        if (typeof btnCfg.onClick === "function") btnCfg.onClick();
+                    });
+                    el.modalActions.appendChild(b);
+                })(buttons[i]);
+            }
+
+            el.modalOverlay.classList.remove("hidden");
+        }
+
+        function closeModal() {
+            el.modalOverlay.classList.add("hidden");
+        }
+
+        // =========================================================================
+        // 4. ALUR UJIAN
+        // =========================================================================
+        function startExam(name) {
+            state.studentName = name.trim();
+            state.currentIndex = 0;
+            state.answers = {};
+            state.flagged = {};
+            state.remainingSeconds = TOTAL_DURATION_SECONDS;
+            state.isFinished = false;
+            state.gradedResults = [];
+            state.activeReviewFilter = "all";
+
+            el.examStudentInfo.textContent = state.studentName;
+            el.viewStart.classList.add("hidden");
+            el.viewResult.classList.add("hidden");
+            el.viewExam.classList.remove("hidden");
+
+            renderCurrentQuestion();
+            renderNavigationGrids();
+            startTimer();
+            safeScrollTop();
+        }
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            updateTimerUI();
+
+            state.timerInterval = setInterval(function () {
+                state.remainingSeconds--;
+                updateTimerUI();
+
+                if (state.remainingSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    state.timerInterval = null;
+                    showModal({
+                        title: "Waktu Ujian Habis!",
+                        bodyHtml: "<p>Waktu pengerjaan 90 menit telah selesai. Jawabanmu akan dikumpulkan secara otomatis untuk menampilkan skor dan pembahasan.</p>",
+                        iconType: "warning",
+                        buttons: [{
+                            label: "Lihat Skor & Pembahasan",
+                            className: "btn btn-primary",
+                            onClick: function () { finishExam(); }
+                        }]
+                    });
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            el.timerDisplay.textContent = formatTime(Math.max(0, state.remainingSeconds));
+            if (state.remainingSeconds <= 300) {
+                el.timerBadge.className = "timer-pill danger";
+            } else {
+                el.timerBadge.className = "timer-pill";
+            }
+        }
+
+        function renderCurrentQuestion() {
+            var q = QUESTIONS[state.currentIndex];
+            el.qSectionBadge.textContent = q.section === "A" ? "Bagian A • Pilihan Jamak" : "Bagian B • Isian Singkat";
+            el.qSectionBadge.className = q.section === "A" ? "badge badge-indigo" : "badge badge-purple";
+            el.qTopicBadge.textContent = q.topic;
+            el.qCounterText.textContent = "Soal " + q.displayNo + " (" + (state.currentIndex + 1) + " / " + QUESTIONS.length + ")";
+            el.qContent.innerHTML = q.html;
+            el.qAnswerArea.innerHTML = "";
+
+            if (q.type === "mcq") {
+                var list = document.createElement("div");
+                list.className = "options-list";
+                var keys = ["A", "B", "C", "D"];
+
+                for (var i = 0; i < keys.length; i++) {
+                    (function (optKey) {
+                        var isSelected = state.answers[q.id] === optKey;
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "option-btn" + (isSelected ? " selected" : "");
+                        btn.innerHTML =
+                            "<span class='option-key'>" + optKey + "</span>" +
+                            "<span class='option-text'>" + q.options[optKey] + "</span>";
+                        btn.addEventListener("click", function () {
+                            state.answers[q.id] = optKey;
+                            renderCurrentQuestion();
+                            renderNavigationGrids();
+                        });
+                        list.appendChild(btn);
+                    })(keys[i]);
+                }
+                el.qAnswerArea.appendChild(list);
+            } else {
+                var currentVal = state.answers[q.id] || "";
+                var box = document.createElement("div");
+                box.innerHTML =
+                    "<label for='short-answer-input' class='short-input-label'>Ketik Jawaban Singkatmu:</label>" +
+                    "<input type='text' id='short-answer-input' class='short-input' autocomplete='off' placeholder='Tulis jawaban di sini...' value='" + escapeHtml(currentVal) + "'>" +
+                    "<p class='short-hint'>Gunakan ejaan yang tepat. Huruf kapital/kecil tidak memengaruhi penilaian.</p>";
+                el.qAnswerArea.appendChild(box);
+
+                var inputEl = document.getElementById("short-answer-input");
+                if (inputEl) {
+                    inputEl.addEventListener("input", function (e) {
+                        state.answers[q.id] = e.target.value;
+                        renderNavigationGrids();
+                    });
+                }
+            }
+
+            el.btnPrev.disabled = state.currentIndex === 0;
+
+            var isFlagged = !!state.flagged[q.id];
+            el.btnFlag.className = isFlagged ? "btn btn-flag-active" : "btn btn-outline";
+            el.btnFlagText.textContent = isFlagged ? "Ditandai Ragu" : "Ragu-ragu";
+
+            var isLast = state.currentIndex === QUESTIONS.length - 1;
+            if (isLast) {
+                el.btnNext.className = "btn btn-success";
+                el.btnNextText.textContent = "Selesai & Kumpulkan";
+                el.btnNextIcon.classList.add("hidden");
+            } else {
+                el.btnNext.className = "btn btn-primary";
+                el.btnNextText.textContent = "Selanjutnya";
+                el.btnNextIcon.classList.remove("hidden");
+            }
+        }
+
+        function buildNavGridHTML(container) {
+            container.innerHTML = "";
+            var secA = [];
+            var secB = [];
+            for (var i = 0; i < QUESTIONS.length; i++) {
+                if (QUESTIONS[i].section === "A") secA.push({ q: QUESTIONS[i], idx: i });
+                else secB.push({ q: QUESTIONS[i], idx: i });
+            }
+
+            var sections = [
+                { title: "Bagian A: Pilihan Jamak (1–40)", items: secA },
+                { title: "Bagian B: Isian Singkat (1–10)", items: secB }
+            ];
+
+            for (var s = 0; s < sections.length; s++) {
+                var secDiv = document.createElement("div");
+                secDiv.className = "nav-sec";
+
+                var titleEl = document.createElement("p");
+                titleEl.className = "nav-sec-title";
+                titleEl.textContent = sections[s].title;
+                secDiv.appendChild(titleEl);
+
+                var grid = document.createElement("div");
+                grid.className = "nav-grid";
+
+                var items = sections[s].items;
+                for (var j = 0; j < items.length; j++) {
+                    (function (entry) {
+                        var q = entry.q;
+                        var idx = entry.idx;
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.textContent = q.section === "A" ? String(q.id) : ("B" + (q.id - 40));
+
+                        var cls = "nav-num-btn";
+                        if (state.flagged[q.id]) cls += " flagged";
+                        else if (isAnswered(q.id)) cls += " answered";
+                        if (idx === state.currentIndex) cls += " current";
+
+                        btn.className = cls;
+                        btn.addEventListener("click", function () {
+                            state.currentIndex = idx;
+                            renderCurrentQuestion();
+                            renderNavigationGrids();
+                            closeMobileNav();
+                            safeScrollTop();
+                        });
+                        grid.appendChild(btn);
+                    })(items[j]);
+                }
+
+                secDiv.appendChild(grid);
+                container.appendChild(secDiv);
+            }
+        }
+
+        function renderNavigationGrids() {
+            var answeredCount = getAnsweredCount();
+            var percent = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+            el.progressBar.style.width = percent + "%";
+            el.navAnsweredCount.textContent = answeredCount + " / " + QUESTIONS.length + " Dijawab";
+            el.mobileNavCount.textContent = answeredCount + " / " + QUESTIONS.length + " Dijawab";
+
+            buildNavGridHTML(el.desktopNavContainer);
+            buildNavGridHTML(el.mobileNavContainer);
+        }
+
+        function openMobileNav() {
+            el.mobileNavDrawer.classList.remove("hidden");
+        }
+
+        function closeMobileNav() {
+            el.mobileNavDrawer.classList.add("hidden");
+        }
+
+        function confirmSubmitExam() {
+            var answeredCount = getAnsweredCount();
+            var unansweredCount = QUESTIONS.length - answeredCount;
+            var flaggedCount = getFlaggedCount();
+
+            var warningLines = "";
+            if (unansweredCount > 0) {
+                warningLines += "<p style='color:#e11d48; font-weight:700; margin-top:8px;'>• Masih ada " + unansweredCount + " soal yang belum dijawab.</p>";
+            }
+            if (flaggedCount > 0) {
+                warningLines += "<p style='color:#d97706; font-weight:700;'>• Masih ada " + flaggedCount + " soal yang ditandai ragu-ragu.</p>";
+            }
+            if (unansweredCount === 0 && flaggedCount === 0) {
+                warningLines = "<p style='color:#047857; font-weight:700; margin-top:8px;'>Semua 50 soal telah terjawab! Kamu siap melihat skor dan pembahasan.</p>";
+            }
+
+            showModal({
+                title: "Kumpulkan Jawaban Sekarang?",
+                bodyHtml: "<p>Setelah dikumpulkan, kamu tidak dapat mengubah jawaban lagi. Skor akhir dan pembahasan lengkap akan langsung ditampilkan.</p>" + warningLines,
+                iconType: unansweredCount > 0 ? "warning" : "success",
+                buttons: [
+                    { label: "Periksa Kembali", className: "btn btn-outline" },
+                    {
+                        label: "Ya, Kumpulkan",
+                        className: "btn btn-success",
+                        onClick: function () { finishExam(); }
+                    }
+                ]
+            });
+        }
+
+        // =========================================================================
+        // 5. PENILAIAN & TAMPILAN SKOR + PEMBAHASAN
+        // =========================================================================
+        function finishExam() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+            state.isFinished = true;
+            closeMobileNav();
+
+            var correctCount = 0;
+            var wrongCount = 0;
+            var emptyCount = 0;
+            state.gradedResults = [];
+
+            for (var i = 0; i < QUESTIONS.length; i++) {
+                var q = QUESTIONS[i];
+                var rawUserAns = String(state.answers[q.id] || "").trim();
+                var isCorrect = false;
+
+                if (!rawUserAns) {
+                    emptyCount++;
+                } else if (q.type === "mcq") {
+                    isCorrect = rawUserAns === q.answer;
+                    if (isCorrect) correctCount++; else wrongCount++;
+                } else {
+                    var normUser = normalizeShortAnswer(rawUserAns);
+                    for (var k = 0; k < q.acceptedAnswers.length; k++) {
+                        if (normalizeShortAnswer(q.acceptedAnswers[k]) === normUser) {
+                            isCorrect = true;
+                            break;
+                        }
+                    }
+                    if (isCorrect) correctCount++; else wrongCount++;
+                }
+
+                state.gradedResults.push({
+                    question: q,
+                    userAnswer: rawUserAns,
+                    isEmpty: !rawUserAns,
+                    isCorrect: isCorrect
+                });
+            }
+
+            var finalScore = correctCount * 2;
+            var timeSpentSeconds = TOTAL_DURATION_SECONDS - Math.max(0, state.remainingSeconds);
+            var minsSpent = Math.floor(timeSpentSeconds / 60);
+            var secsSpent = timeSpentSeconds % 60;
+
+            el.resStudentName.textContent = state.studentName;
+            el.resStudentMeta.textContent = "Waktu pengerjaan: " + minsSpent + " menit " + secsSpent + " detik";
+            el.resFinalScore.textContent = String(finalScore);
+            el.resCorrectCount.textContent = String(correctCount);
+            el.resWrongCount.textContent = String(wrongCount);
+            el.resEmptyCount.textContent = String(emptyCount);
+
+            renderTopicBreakdown();
+            state.activeReviewFilter = "all";
+            updateFilterButtonsUI();
+            renderReviewList();
+
+            el.viewExam.classList.add("hidden");
+            el.viewStart.classList.add("hidden");
+            el.viewResult.classList.remove("hidden");
+            safeScrollTop();
+        }
+
+        function renderTopicBreakdown() {
+            var topics = ["Geografi & SDA", "Sosial & Budaya", "ASEAN & Ekonomi", "Sejarah", "Isian Singkat"];
+            el.resTopicBreakdown.innerHTML = "";
+
+            for (var t = 0; t < topics.length; t++) {
+                var topicName = topics[t];
+                var total = 0;
+                var correct = 0;
+                for (var i = 0; i < state.gradedResults.length; i++) {
+                    if (state.gradedResults[i].question.topic === topicName) {
+                        total++;
+                        if (state.gradedResults[i].isCorrect) correct++;
+                    }
+                }
+                var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+                var barColor = pct < 50 ? "#f43f5e" : (pct < 75 ? "#f59e0b" : "#10b981");
+
+                var card = document.createElement("div");
+                card.className = "topic-card";
+                card.innerHTML =
+                    "<p class='topic-name'>" + topicName + "</p>" +
+                    "<div class='topic-nums'>" +
+                        "<span class='topic-score'>" + correct + "<span style='font-size:12px; color:#94a3b8;'>/" + total + "</span></span>" +
+                        "<span style='font-size:12px; font-weight:700; color:#475569;'>" + pct + "%</span>" +
+                    "</div>" +
+                    "<div class='topic-bar-bg'><div class='topic-bar-fill' style='width:" + pct + "%; background:" + barColor + ";'></div></div>";
+                el.resTopicBreakdown.appendChild(card);
+            }
+        }
+
+        function updateFilterButtonsUI() {
+            var buttons = el.reviewFilters.querySelectorAll(".filter-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                if (btn.getAttribute("data-filter") === state.activeReviewFilter) {
+                    btn.className = "filter-btn active";
+                } else {
+                    btn.className = "filter-btn";
+                }
+            }
+        }
+
+        function renderReviewList() {
+            var filtered = [];
+            for (var i = 0; i < state.gradedResults.length; i++) {
+                var r = state.gradedResults[i];
+                var f = state.activeReviewFilter;
+                if (f === "all" ||
+                    (f === "wrong" && !r.isCorrect) ||
+                    (f === "correct" && r.isCorrect) ||
+                    (f === "mcq" && r.question.type === "mcq") ||
+                    (f === "short" && r.question.type === "short")) {
+                    filtered.push(r);
+                }
+            }
+
+            el.reviewList.innerHTML = "";
+            if (filtered.length === 0) {
+                el.reviewList.innerHTML = "<div class='review-card' style='border-left-color:#cbd5e1; text-align:center; color:#64748b;'>Tidak ada soal pada kategori filter ini.</div>";
+                return;
+            }
+
+            for (var j = 0; j < filtered.length; j++) {
+                var item = filtered[j];
+                var q = item.question;
+
+                var statusBadge = item.isCorrect
+                    ? "<span class='badge badge-emerald'>Benar</span>"
+                    : (item.isEmpty
+                        ? "<span class='badge badge-slate'>Tidak Dijawab</span>"
+                        : "<span class='badge badge-rose'>Salah</span>");
+
+                var cardStatusCls = item.isCorrect ? "is-correct" : (item.isEmpty ? "is-empty" : "is-wrong");
+
+                var compareHtml = "";
+                if (q.type === "mcq") {
+                    var keys = ["A", "B", "C", "D"];
+                    for (var k = 0; k < keys.length; k++) {
+                        var optKey = keys[k];
+                        var isKey = optKey === q.answer;
+                        var isUser = optKey === item.userAnswer;
+                        var optCls = "review-opt";
+                        var tag = "";
+
+                        if (isKey) {
+                            optCls += " opt-key";
+                            tag = isUser
+                                ? "<span class='opt-tag correct'>Jawabanmu (Benar)</span>"
+                                : "<span class='opt-tag key'>Kunci Jawaban</span>";
+                        } else if (isUser) {
+                            optCls += " opt-wrong";
+                            tag = "<span class='opt-tag wrong'>Jawabanmu</span>";
+                        }
+
+                        compareHtml +=
+                            "<div class='" + optCls + "'>" +
+                                "<strong style='flex-shrink:0;'>" + optKey + ".</strong>" +
+                                "<span style='flex:1;'>" + q.options[optKey] + "</span>" +
+                                tag +
+                            "</div>";
+                    }
+                } else {
+                    var userDisplay = item.isEmpty ? "<em>(Kosong)</em>" : escapeHtml(item.userAnswer);
+                    compareHtml =
+                        "<div class='short-compare'>" +
+                            "<div class='short-compare-box " + (item.isCorrect ? "good" : "bad") + "'>" +
+                                "<p style='margin:0; font-size:11px; font-weight:800; text-transform:uppercase; color:#64748b;'>Jawabanmu</p>" +
+                                "<p style='margin:4px 0 0; font-size:15px; font-weight:800;'>" + userDisplay + "</p>" +
+                            "</div>" +
+                            "<div class='short-compare-box good'>" +
+                                "<p style='margin:0; font-size:11px; font-weight:800; text-transform:uppercase; color:#047857;'>Kunci Jawaban</p>" +
+                                "<p style='margin:4px 0 0; font-size:15px; font-weight:800; color:#064e3b;'>" + escapeHtml(q.answerDisplay) + "</p>" +
+                            "</div>" +
+                        "</div>";
+                }
+
+                var card = document.createElement("article");
+                card.className = "review-card " + cardStatusCls;
+                card.innerHTML =
+                    "<div class='review-head'>" +
+                        "<div class='badge-group'>" +
+                            "<span class='badge badge-dark'>Soal " + q.displayNo + "</span>" +
+                            "<span class='badge badge-slate'>" + q.topic + "</span>" +
+                        "</div>" +
+                        statusBadge +
+                    "</div>" +
+                    "<div class='q-content'>" + q.html + "</div>" +
+                    compareHtml +
+                    "<div class='explanation-box'>" +
+                        "<p class='explanation-title'>Pembahasan</p>" +
+                        "<p class='explanation-text'>" + q.explanation + "</p>" +
+                    "</div>";
+
+                el.reviewList.appendChild(card);
+            }
+        }
+
+        // =========================================================================
+        // 6. EVENT LISTENERS
+        // =========================================================================
+        el.btnStartExam.addEventListener("click", function () {
+            var name = String(el.inputName.value || "").trim();
+            if (!name) {
+                showModal({
+                    title: "Pilih Nama Siswa",
+                    bodyHtml: "<p>Silakan pilih nama siswa terlebih dahulu pada daftar dropdown sebelum memulai ujian.</p>",
+                    iconType: "warning",
+                    buttons: [{ label: "Mengerti", className: "btn btn-primary" }]
+                });
+                return;
+            }
+            startExam(name);
+        });
+
+        el.btnPrev.addEventListener("click", function () {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderCurrentQuestion();
+                renderNavigationGrids();
+                safeScrollTop();
+            }
+        });
+
+        el.btnNext.addEventListener("click", function () {
+            if (state.currentIndex < QUESTIONS.length - 1) {
+                state.currentIndex++;
+                renderCurrentQuestion();
+                renderNavigationGrids();
+                safeScrollTop();
+            } else {
+                confirmSubmitExam();
+            }
+        });
+
+        el.btnFlag.addEventListener("click", function () {
+            var qId = QUESTIONS[state.currentIndex].id;
+            if (state.flagged[qId]) {
+                delete state.flagged[qId];
+            } else {
+                state.flagged[qId] = true;
+            }
+            renderCurrentQuestion();
+            renderNavigationGrids();
+        });
+
+        el.btnSubmitDesktop.addEventListener("click", confirmSubmitExam);
+        el.btnSubmitMobile.addEventListener("click", function () {
+            closeMobileNav();
+            confirmSubmitExam();
+        });
+
+        el.btnMobileNav.addEventListener("click", openMobileNav);
+        el.btnCloseMobileNav.addEventListener("click", closeMobileNav);
+        el.mobileNavBackdrop.addEventListener("click", closeMobileNav);
+
+        el.reviewFilters.addEventListener("click", function (e) {
+            var target = e.target;
+            if (!target || !target.getAttribute) return;
+            var filter = target.getAttribute("data-filter");
+            if (!filter) return;
+            state.activeReviewFilter = filter;
+            updateFilterButtonsUI();
+            renderReviewList();
+        });
+
+        el.btnRetake.addEventListener("click", function () {
+            showModal({
+                title: "Ulangi Latihan Soal?",
+                bodyHtml: "<p>Skor dan jawaban sebelumnya akan direset, lalu ujian akan dimulai kembali dari halaman awal.</p>",
+                iconType: "info",
+                buttons: [
+                    { label: "Batal", className: "btn btn-outline" },
+                    {
+                        label: "Ya, Mulai Ulang",
+                        className: "btn btn-primary",
+                        onClick: function () {
+                            el.viewResult.classList.add("hidden");
+                            el.viewStart.classList.remove("hidden");
+                            safeScrollTop();
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>
