@@ -1290,6 +1290,21 @@
                     </div>
                 </div>
 
+                <div class="form-group">
+                    <label for="input-question-pack" class="form-label">
+                        Pilih Paket Soal
+                    </label>
+                    <div class="select-wrap">
+                        <select id="input-question-pack" class="form-select">
+                            <option value="paket2" selected>Paket 2 — Soal Alternatif (Baru)</option>
+                            <option value="paket1">Paket 1 — Soal Utama (Lampiran)</option>
+                        </select>
+                        <div class="select-arrow">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
                 <button type="button" id="btn-start-exam" class="btn btn-primary btn-block btn-lg">
                     <span>Mulai Mengerjakan Ujian</span>
                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
@@ -1513,9 +1528,15 @@
         })();
 
         // =========================================================================
-        // 1. BANK SOAL LENGKAP (SESUAI LAMPIRAN PDF OSN SD IPS TINGKAT PROVINSI)
+        // 1. BANK SOAL LENGKAP (PAKET 1: LAMPIRAN & PAKET 2: ALTERNATIF BARU)
         // =========================================================================
-        var QUESTIONS = [
+        var PACK_LABELS = {
+            paket1: "Paket 1 (Utama)",
+            paket2: "Paket 2 (Alternatif)"
+        };
+
+        var QUESTION_PACKS = {
+            paket1: [
             // --- BAGIAN A: PILIHAN JAMAK (1-10: GEOGRAFI DAN SUMBER DAYA ALAM) ---
             {
                 id: 1, displayNo: "A.1", section: "A", type: "mcq", topic: "Geografi & SDA",
@@ -2064,7 +2085,539 @@
                 answerDisplay: "Sayuti Melik",
                 explanation: "Naskah proklamasi diketik oleh Sayuti Melik."
             }
-        ];
+            ],
+
+            // =====================================================================
+            // PAKET 2: 50 SOAL ALTERNATIF (TOPIK & STRUKTUR OSN IPS PROVINSI SAMA)
+            // =====================================================================
+            paket2: [
+                // --- BAGIAN A: PILIHAN JAMAK (1-10: GEOGRAFI DAN SUMBER DAYA ALAM) ---
+                {
+                    id: 1, displayNo: "A.1", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Garis batas laut yang diukur sejauh 24 mil laut dari garis pangkal, di mana negara pantai berhak melakukan pengawasan bea cukai, imigrasi, dan karantina, disebut ....</p>",
+                    options: { A: "laut teritorial", B: "zona tambahan", C: "Zona Ekonomi Eksklusif", D: "landas kontinen" },
+                    answer: "B",
+                    explanation: "Laut teritorial berjarak 12 mil laut, zona tambahan 24 mil laut (untuk pengawasan bea cukai, fiskal, imigrasi, dan karantina), sedangkan ZEE berjarak 200 mil laut dari garis pangkal."
+                },
+                {
+                    id: 2, displayNo: "A.2", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Pasangkan provinsi dengan ibu kotanya!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th>Provinsi</th><th>Ibu kota</th></tr></thead><tbody>" +
+                        "<tr><td>(1) Kalimantan Timur</td><td>(A) Mamuju</td></tr>" +
+                        "<tr><td>(2) Sulawesi Barat</td><td>(B) Pangkalpinang</td></tr>" +
+                        "<tr><td>(3) Kepulauan Bangka Belitung</td><td>(C) Samarinda</td></tr>" +
+                        "<tr><td>(4) Gorontalo</td><td>(D) Gorontalo</td></tr>" +
+                        "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                    options: { A: "1C, 2B, 3A, dan 4D", B: "1C, 2A, 3B, dan 4D", C: "1A, 2C, 3B, dan 4D", D: "1B, 2A, 3C, dan 4D" },
+                    answer: "B",
+                    explanation: "Ibu kota: Kalimantan Timur–Samarinda (1C), Sulawesi Barat–Mamuju (2A), Kepulauan Bangka Belitung–Pangkalpinang (3B), dan Gorontalo–Gorontalo (4D)."
+                },
+                {
+                    id: 3, displayNo: "A.3", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Jarak Kota P dan Kota Q pada peta adalah 4 cm. Jika peta tersebut menggunakan skala 1 : 2.500.000, jarak sebenarnya kedua kota adalah ....</p>",
+                    options: { A: "10 km", B: "40 km", C: "100 km", D: "250 km" },
+                    answer: "C",
+                    explanation: "Jarak sebenarnya = jarak peta × penyebut skala = 4 cm × 2.500.000 = 10.000.000 cm = 100 km."
+                },
+                {
+                    id: 4, displayNo: "A.4", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan tabel berikut tentang wilayah dataran tinggi!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Suhu udara umumnya lebih sejuk dibandingkan dataran rendah</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Cocok untuk budidaya sayuran seperti wortel, kubis, dan stroberi</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Banyak ditemukan pelabuhan peti kemas dan tambak garam</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Memiliki ketinggian lebih dari 500 meter di atas permukaan laut</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "B-S-B-B", C: "S-B-B-S", D: "B-B-B-S" },
+                    answer: "A",
+                    explanation: "Dataran tinggi bersuhu sejuk (B), cocok untuk sayuran/stroberi (B), dan berada di atas 500 m dpl (B). Pelabuhan peti kemas dan tambak garam berada di wilayah pesisir (S)."
+                },
+                {
+                    id: 5, displayNo: "A.5", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Gajah sumatra, harimau sumatra, dan badak bercula satu di Ujung Kulon hidup di wilayah persebaran fauna ....</p>",
+                    options: { A: "Asiatis", B: "Australis", C: "peralihan", D: "Neotropik" },
+                    answer: "A",
+                    explanation: "Sumatra, Jawa, dan Kalimantan berada di sebelah barat Garis Wallace sehingga termasuk wilayah persebaran fauna Asiatis (Indonesia bagian barat)."
+                },
+                {
+                    id: 6, displayNo: "A.6", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan pernyataan berikut tentang sumber daya alam!</p>" +
+                        "<ol>" +
+                        "<li>(1) Minyak bumi dan batu bara termasuk sumber daya alam yang tidak dapat diperbarui</li>" +
+                        "<li>(2) Energi matahari dan angin termasuk sumber daya alam yang dapat diperbarui</li>" +
+                        "<li>(3) Emas dan nikel dapat terbentuk kembali dalam waktu beberapa bulan saja</li>" +
+                        "<li>(4) Hutan dan hasil perikanan dapat lestari jika dikelola secara bijaksana</li>" +
+                        "<li>(5) Semua barang tambang dapat langsung digunakan tanpa proses pengolahan</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (2), dan (3)", B: "(1), (2), dan (4)", C: "(2), (3), dan (5)", D: "(3), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Pernyataan 3 salah karena mineral tambang butuh jutaan tahun untuk terbentuk. Pernyataan 5 salah karena barang tambang umumnya perlu diolah terlebih dahulu. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 7, displayNo: "A.7", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Indonesia berada pada posisi silang jalur perdagangan dan pelayaran internasional.</td><td>Indonesia terletak di antara Benua Asia dan Benua Australia serta di antara Samudra Hindia dan Samudra Pasifik.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "A",
+                    explanation: "Letak geografis Indonesia di antara dua benua dan dua samudra (B) menyebabkan Indonesia berada pada posisi silang jalur perdagangan dunia (A), sehingga keduanya benar dan berhubungan."
+                },
+                {
+                    id: 8, displayNo: "A.8", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Pembuatan terasering (sengkedan) pada lahan pertanian di lereng perbukitan bertujuan utama untuk ....</p>",
+                    options: {
+                        A: "mempercepat aliran air hujan ke sungai",
+                        B: "mengurangi erosi tanah dan menjaga kesuburan lahan",
+                        C: "mengubah lahan miring menjadi tambak ikan",
+                        D: "meningkatkan suhu udara di pegunungan"
+                    },
+                    answer: "B",
+                    explanation: "Terasering dibuat bertingkat-tingkat mengikuti kontur lereng untuk menahan kecepatan aliran air hujan, sehingga mengurangi erosi tanah dan menjaga kesuburan lahan."
+                },
+                {
+                    id: 9, displayNo: "A.9", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Angin muson timur yang bertiup dari Benua Australia menuju Benua Asia pada bulan April hingga Oktober umumnya menyebabkan wilayah Indonesia mengalami ....</p>",
+                    options: {
+                        A: "musim hujan lebat sepanjang tahun",
+                        B: "musim kemarau",
+                        C: "musim salju di dataran tinggi",
+                        D: "musim gugur"
+                    },
+                    answer: "B",
+                    explanation: "Angin muson timur melewati wilayah gurun di Australia yang kering dan sedikit membawa uap air, sehingga mendatangkan musim kemarau di Indonesia."
+                },
+                {
+                    id: 10, displayNo: "A.10", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Sebuah pertandingan olahraga dimulai pukul 15.00 WITA di Denpasar, Bali. Penonton di Medan (WIB) menyaksikan siaran langsung tersebut pada pukul ....</p>",
+                    options: { A: "13.00 WIB", B: "14.00 WIB", C: "16.00 WIB", D: "17.00 WIB" },
+                    answer: "B",
+                    explanation: "WITA (UTC+8) lebih cepat 1 jam daripada WIB (UTC+7). Jadi pukul 15.00 WITA sama dengan pukul 14.00 WIB."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (11-20: SOSIAL DAN BUDAYA) ---
+                {
+                    id: 11, displayNo: "A.11", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan tabel berikut tentang interaksi sosial!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Syarat terjadinya interaksi sosial adalah adanya kontak sosial dan komunikasi</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Kerja sama dan akomodasi termasuk proses interaksi sosial asosiatif</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Persaingan dan pertentangan termasuk proses interaksi sosial asosiatif</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Menjabat tangan atau mengirim pesan singkat merupakan contoh kontak sosial</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "B-B-B-S" },
+                    answer: "A",
+                    explanation: "Pernyataan 3 salah karena persaingan dan pertentangan termasuk proses sosial disosiatif (mengarah pada perpecahan), bukan asosiatif. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 12, displayNo: "A.12", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Masuknya budaya asing melalui internet dapat memengaruhi gaya hidup masyarakat Indonesia.</td><td>Semua budaya asing selalu bertentangan dengan nilai Pancasila dan tidak ada yang bermanfaat.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "C",
+                    explanation: "A benar. B salah karena kata mutlak \"semua\" dan \"selalu\": banyak unsur budaya asing yang positif seperti disiplin waktu dan kemajuan ilmu pengetahuan, asalkan tetap disaring sesuai nilai Pancasila."
+                },
+                {
+                    id: 13, displayNo: "A.13", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Dua kelompok warga berselisih mengenai batas lahan parkir. Ketua RW mengundang kedua belah pihak untuk bermusyawarah hingga dicapai kesepakatan bersama tanpa ada yang dirugikan. Perhatikan pernyataan berikut!</p>" +
+                        "<ol>" +
+                        "<li>(1) Penyelesaian tersebut merupakan bentuk akomodasi melalui mediasi</li>" +
+                        "<li>(2) Tindakan Ketua RW mencerminkan sikap adil dan bijaksana</li>" +
+                        "<li>(3) Musyawarah memperparah perpecahan antarwarga</li>" +
+                        "<li>(4) Kegiatan tersebut memperkuat persatuan di lingkungan masyarakat</li>" +
+                        "<li>(5) Perselisihan hanya dapat diselesaikan dengan kekerasan</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (3), dan (5)", B: "(1), (2), dan (4)", C: "(2), (3), dan (4)", D: "(3), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Ketua RW berperan sebagai pihak ketiga netral (mediasi) untuk menyelesaikan konflik secara damai dan memperkuat persatuan. Pernyataan 3 dan 5 salah."
+                },
+                {
+                    id: 14, displayNo: "A.14", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Pasangkan tarian tradisional dengan daerah asalnya!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th>Tarian tradisional</th><th>Daerah asal</th></tr></thead><tbody>" +
+                        "<tr><td>(1) Tari Saman</td><td>(A) Bali</td></tr>" +
+                        "<tr><td>(2) Tari Kecak</td><td>(B) Jawa Barat</td></tr>" +
+                        "<tr><td>(3) Tari Jaipong</td><td>(C) Aceh</td></tr>" +
+                        "<tr><td>(4) Tari Piring</td><td>(D) Sumatra Barat</td></tr>" +
+                        "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                    options: { A: "1C, 2B, 3A, dan 4D", B: "1A, 2C, 3B, dan 4D", C: "1C, 2A, 3D, dan 4B", D: "1C, 2A, 3B, dan 4D" },
+                    answer: "D",
+                    explanation: "Tari Saman dari Aceh (1C), Tari Kecak dari Bali (2A), Tari Jaipong dari Jawa Barat (3B), dan Tari Piring dari Sumatra Barat (4D)."
+                },
+                {
+                    id: 15, displayNo: "A.15", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Pasangan alat musik tradisional dan daerah asalnya yang tepat adalah ....</p>",
+                    options: {
+                        A: "Angklung – Jawa Barat",
+                        B: "Sasando – Kalimantan Timur",
+                        C: "Tifa – Sumatra Selatan",
+                        D: "Kolintang – Jawa Tengah"
+                    },
+                    answer: "A",
+                    explanation: "Angklung berasal dari Jawa Barat. Sasando dari NTT, Tifa dari Papua/Maluku, dan Kolintang dari Sulawesi Utara (Minahasa)."
+                },
+                {
+                    id: 16, displayNo: "A.16", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan pernyataan berikut tentang peran keluarga sebagai lembaga sosial!</p>" +
+                        "<ol>" +
+                        "<li>(1) Tempat pertama anak belajar nilai, norma, dan sopan santun</li>" +
+                        "<li>(2) Memberikan kasih sayang dan perlindungan kepada anggota keluarga</li>" +
+                        "<li>(3) Satu-satunya lembaga yang berhak menerbitkan ijazah sekolah</li>" +
+                        "<li>(4) Memenuhi kebutuhan dasar anak seperti pangan dan tempat tinggal</li>" +
+                        "<li>(5) Hanya berfungsi ketika anak sudah dewasa</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (2), dan (3)", B: "(1), (2), dan (4)", C: "(2), (3), dan (5)", D: "(3), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Pernyataan 3 salah (tugas lembaga pendidikan/sekolah) dan pernyataan 5 salah (keluarga berperan sejak anak lahir). Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 17, displayNo: "A.17", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan tabel berikut tentang sikap terhadap keberagaman bangsa Indonesia!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Menghormati teman yang sedang beribadah merupakan wujud toleransi beragama</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Mempelajari tarian daerah lain dapat menumbuhkan rasa cinta tanah air</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Menganggap suku sendiri paling unggul dibanding suku lain harus dibiasakan</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Bahasa Indonesia berfungsi sebagai bahasa pemersatu bangsa</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "S-S-B-B" },
+                    answer: "A",
+                    explanation: "Pernyataan 3 salah karena sikap etnosentrisme (menganggap suku sendiri paling unggul) dapat merusak persatuan. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 18, displayNo: "A.18", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Upacara Ngaben (pembakaran jenazah) merupakan tradisi keagamaan yang dilaksanakan oleh masyarakat Hindu di ....</p>",
+                    options: { A: "Lombok", B: "Bali", C: "Toraja", D: "Minahasa" },
+                    answer: "B",
+                    explanation: "Ngaben adalah upacara pembakaran jenazah umat Hindu di Bali sebagai simbol penyucian roh menuju alam leluhur."
+                },
+                {
+                    id: 19, displayNo: "A.19", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Saat musyawarah kelas memilih ketua kelas, Rani menerima hasil pemungutan suara dengan lapang dada meskipun pilihannya tidak menang. Sikap yang ditunjukkan Rani adalah ....</p>",
+                    options: { A: "egoisme", B: "semangat demokrasi dan sportivitas", C: "sikap acuh tak acuh", D: "persaingan tidak sehat" },
+                    answer: "B",
+                    explanation: "Menghargai keputusan bersama yang diambil secara sah melalui musyawarah atau pemungutan suara mencerminkan semangat demokrasi dan sportivitas."
+                },
+                {
+                    id: 20, displayNo: "A.20", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Contoh pelaksanaan kewajiban siswa di lingkungan sekolah adalah ....</p>",
+                    options: {
+                        A: "mendapatkan pengajaran dari guru",
+                        B: "menggunakan fasilitas perpustakaan",
+                        C: "mematuhi tata tertib sekolah dan menjaga kebersihan kelas",
+                        D: "memperoleh nilai hasil belajar"
+                    },
+                    answer: "C",
+                    explanation: "Mematuhi tata tertib dan menjaga kebersihan kelas adalah kewajiban siswa. Opsi A, B, dan D merupakan hak siswa di sekolah."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (21-30: ASEAN DAN EKONOMI) ---
+                {
+                    id: 21, displayNo: "A.21", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Satu-satunya negara anggota ASEAN yang tidak memiliki wilayah laut (terkurung daratan / <em>landlocked</em>) dan beribu kota di Vientiane adalah ....</p>",
+                    options: { A: "Kamboja", B: "Laos", C: "Myanmar", D: "Thailand" },
+                    answer: "B",
+                    explanation: "Laos dikelilingi oleh daratan negara tetangga (Tiongkok, Vietnam, Kamboja, Thailand, dan Myanmar) serta beribu kota di Vientiane."
+                },
+                {
+                    id: 22, displayNo: "A.22", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Perhatikan tabel berikut tentang ASEAN!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Indonesia, Malaysia, Singapura, Thailand, dan Filipina adalah lima negara pendiri ASEAN</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Mata uang negara Malaysia adalah Baht</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Sekretariat ASEAN berkedudukan di Jakarta, Indonesia</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Timor Leste merupakan salah satu dari lima negara pendiri ASEAN tahun 1967</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-S", D: "B-S-B-B" },
+                    answer: "C",
+                    explanation: "Pernyataan 1 dan 3 benar. Pernyataan 2 salah karena mata uang Malaysia adalah Ringgit (Baht adalah mata uang Thailand). Pernyataan 4 salah karena Timor Leste bukan pendiri ASEAN 1967."
+                },
+                {
+                    id: 23, displayNo: "A.23", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Menara Kembar Petronas yang menjadi salah satu ikon arsitektur modern terkenal di Asia Tenggara terletak di kota ....</p>",
+                    options: { A: "Kuala Lumpur, Malaysia", B: "Singapura, Singapura", C: "Manila, Filipina", D: "Bangkok, Thailand" },
+                    answer: "A",
+                    explanation: "Menara Kembar Petronas (Petronas Twin Towers) adalah ikon terkenal yang terletak di Kuala Lumpur, ibu kota Malaysia."
+                },
+                {
+                    id: 24, displayNo: "A.24", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Perhatikan kegiatan ekonomi berikut!</p>" +
+                        "<ol>" +
+                        "<li>(1) Pak Hasan menanam padi di sawah irigasi yang luas</li>" +
+                        "<li>(2) Bu Laila bekerja di pabrik tekstil kawasan industri</li>" +
+                        "<li>(3) Pak Dedi memetik apel di lereng gunung bersuhu dingin</li>" +
+                        "<li>(4) Pak Rudi berdagang di pusat grosir perkotaan</li>" +
+                        "<li>(5) Pak Yanto menambang belerang di kawah gunung berapi</li>" +
+                        "</ol><p>Kegiatan ekonomi yang umumnya berkembang di dataran rendah adalah ....</p>",
+                    options: { A: "(1), (3), dan (5)", B: "(1), (2), dan (4)", C: "(2), (3), dan (4)", D: "(3), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Pertanian sawah irigasi, kawasan industri, dan pusat perdagangan umumnya berkembang di dataran rendah. Kebun apel dan tambang belerang kawah berada di pegunungan/dataran tinggi."
+                },
+                {
+                    id: 25, displayNo: "A.25", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Pak Dani memiliki usaha pembuatan sepatu kulit. Sepatu tersebut dikirim oleh perusahaan jasa kurir ke berbagai toko di luar kota, lalu dibeli oleh warga untuk digunakan bekerja. Kegiatan distribusi pada teks tersebut adalah ....</p>",
+                    options: {
+                        A: "membuat sepatu kulit",
+                        B: "membeli sepatu untuk dipakai bekerja",
+                        C: "mengirim sepatu melalui jasa kurir ke berbagai toko",
+                        D: "menjahit sol sepatu di bengkel"
+                    },
+                    answer: "C",
+                    explanation: "Distribusi adalah kegiatan menyalurkan barang dari produsen ke konsumen, yaitu mengirim sepatu melalui jasa kurir ke toko-toko."
+                },
+                {
+                    id: 26, displayNo: "A.26", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Asas utama yang mendasari pelaksanaan koperasi di Indonesia sesuai UUD 1945 Pasal 33 ayat (1) adalah ....</p>",
+                    options: { A: "persaingan bebas", B: "kekeluargaan", C: "monopoli pasar", D: "keuntungan pribadi semata" },
+                    answer: "B",
+                    explanation: "Pasal 33 ayat (1) UUD 1945 menyatakan bahwa perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan, yang diwujudkan dalam koperasi."
+                },
+                {
+                    id: 27, displayNo: "A.27", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Toko Maju menjual tas sekolah seharga Rp120.000 dengan diskon 20%. Toko Jaya menjual tas yang sama seharga Rp95.000 tanpa diskon. Keputusan membeli yang paling hemat adalah ....</p>",
+                    options: {
+                        A: "Toko Maju karena lebih murah Rp1.000",
+                        B: "Toko Jaya karena lebih murah Rp1.000",
+                        C: "Toko Maju karena lebih murah Rp25.000",
+                        D: "Toko Maju dan Toko Jaya karena harganya sama"
+                    },
+                    answer: "B",
+                    explanation: "Harga Toko Maju setelah diskon 20% = Rp120.000 × 80% = Rp96.000. Harga Toko Jaya = Rp95.000. Jadi Toko Jaya lebih murah Rp1.000."
+                },
+                {
+                    id: 28, displayNo: "A.28", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Makanan bergizi, pakaian layak pakai, dan rumah tempat tinggal termasuk kelompok kebutuhan ....</p>",
+                    options: { A: "primer", B: "sekunder", C: "tersier", D: "mewah" },
+                    answer: "A",
+                    explanation: "Kebutuhan primer (pangan, sandang, papan) adalah kebutuhan pokok yang wajib dipenuhi demi kelangsungan hidup manusia."
+                },
+                {
+                    id: 29, displayNo: "A.29", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Sebuah konveksi menguji dua mesin jahit. Mesin P mampu menghasilkan 30 kaus dengan biaya Rp900.000. Mesin Q mampu menghasilkan 40 kaus dengan biaya Rp1.120.000. Mesin yang lebih efisien adalah ....</p>",
+                    options: {
+                        A: "Mesin P karena biaya totalnya lebih kecil",
+                        B: "Mesin P karena jumlah produksinya lebih sedikit",
+                        C: "Mesin Q karena biaya totalnya lebih besar",
+                        D: "Mesin Q karena biaya produksi per unit lebih murah"
+                    },
+                    answer: "D",
+                    explanation: "Biaya per unit Mesin P = Rp900.000 : 30 = Rp30.000/kaus. Biaya per unit Mesin Q = Rp1.120.000 : 40 = Rp28.000/kaus. Jadi Mesin Q lebih efisien."
+                },
+                {
+                    id: 30, displayNo: "A.30", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Raka memiliki tabungan Rp50.000. Ia harus mengganti sepatu sekolahnya yang sudah robek seharga Rp45.000, namun ia juga ingin membeli gim baru seharga Rp40.000. Tindakan yang tepat berdasarkan skala prioritas adalah ....</p>",
+                    options: {
+                        A: "membeli gim terlebih dahulu agar tidak bosan",
+                        B: "membeli sepatu sekolah terlebih dahulu, lalu menyimpan sisa uangnya",
+                        C: "meminjam uang teman agar bisa membeli keduanya sekaligus",
+                        D: "menunda membeli sepatu sekolah sampai bulan depan"
+                    },
+                    answer: "B",
+                    explanation: "Skala prioritas mendahulukan kebutuhan yang paling mendesak (sepatu sekolah Rp45.000), sedangkan sisa uang Rp5.000 dapat ditabung."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (31-40: SEJARAH) ---
+                {
+                    id: 31, displayNo: "A.31", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Pada masa berburu dan mengumpulkan makanan tingkat sederhana, manusia purba hidup berpindah-pindah (<em>nomaden</em>).</td><td>Mereka berpindah tempat untuk mengikuti ketersediaan hewan buruan dan bahan makanan dari alam.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "A",
+                    explanation: "Ketergantungan penuh pada alam (B) menyebabkan manusia purba harus hidup berpindah-pindah mengikuti sumber makanan (A). Keduanya benar dan saling berhubungan."
+                },
+                {
+                    id: 32, displayNo: "A.32", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Pasangan kerajaan Hindu-Buddha dan prasasti peninggalannya yang tepat adalah ....</p>",
+                    options: {
+                        A: "Tarumanagara – Prasasti Ciaruteun",
+                        B: "Kutai – Prasasti Kedukan Bukit",
+                        C: "Sriwijaya – Prasasti Yupa",
+                        D: "Majapahit – Prasasti Tugu"
+                    },
+                    answer: "A",
+                    explanation: "Prasasti Ciaruteun dan Prasasti Tugu adalah peninggalan Tarumanagara. Prasasti Yupa milik Kutai, sedangkan Prasasti Kedukan Bukit milik Sriwijaya."
+                },
+                {
+                    id: 33, displayNo: "A.33", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut tentang Kerajaan Sriwijaya!</p>" +
+                        "<ol>" +
+                        "<li>(1) Dikenal sebagai kerajaan maritim yang menguasai jalur pelayaran Selat Malaka</li>" +
+                        "<li>(2) Mencapai puncak kejayaan pada masa pemerintahan Raja Balaputradewa</li>" +
+                        "<li>(3) Berpusat di wilayah Pulau Bali</li>" +
+                        "<li>(4) Menjadi pusat pembelajaran agama Buddha di Asia Tenggara</li>" +
+                        "<li>(5) Didirikan oleh Raden Patah pada abad ke-15</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (3), dan (5)", B: "(2), (3), dan (5)", C: "(1), (2), dan (4)", D: "(2), (4), dan (5)" },
+                    answer: "C",
+                    explanation: "Sriwijaya berpusat di Sumatra Selatan (bukan Bali) dan bukan didirikan Raden Patah (pendiri Demak). Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 34, displayNo: "A.34", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Candi Borobudur di Magelang, Jawa Tengah, dibangun pada masa Dinasti Syailendra dan merupakan peninggalan yang bercorak agama ....</p>",
+                    options: { A: "Hindu Siwa", B: "Buddha Mahayana", C: "Islam", D: "Konghucu" },
+                    answer: "B",
+                    explanation: "Candi Borobudur adalah candi bercorak agama Buddha Mahayana terbesar di dunia yang dibangun oleh Dinasti Syailendra."
+                },
+                {
+                    id: 35, displayNo: "A.35", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Kerajaan Islam pertama di Indonesia yang berdiri di pesisir utara Sumatra (Aceh) dengan raja pertamanya Sultan Malik al-Saleh adalah ....</p>",
+                    options: { A: "Samudra Pasai", B: "Demak", C: "Gowa-Tallo", D: "Ternate" },
+                    answer: "A",
+                    explanation: "Kesultanan Samudra Pasai (abad ke-13) di Aceh dengan raja pertama Sultan Malik al-Saleh diakui sebagai kerajaan Islam pertama di Indonesia."
+                },
+                {
+                    id: 36, displayNo: "A.36", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Sultan Hasanuddin dari Kerajaan Gowa-Tallo dijuluki \"Ayam Jantan dari Timur\" karena kegigihannya melawan VOC.</td><td>Kerajaan Gowa-Tallo berpusat di Pulau Jawa bagian barat.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "C",
+                    explanation: "A benar: Sultan Hasanuddin dijuluki Ayam Jantan dari Timur. B salah: Kerajaan Gowa-Tallo berpusat di Makassar, Sulawesi Selatan, bukan Jawa bagian barat."
+                },
+                {
+                    id: 37, displayNo: "A.37", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Tiga program utama dalam Politik Etis (<em>Trias van Deventer</em>) yang diterapkan pemerintah kolonial Belanda pada awal abad ke-20 adalah ....</p>",
+                    options: {
+                        A: "irigasi, edukasi, dan emigrasi (transmigrasi)",
+                        B: "tanam paksa, kerja rodi, dan pajak tanah",
+                        C: "monopoli rempah, pelayaran hongi, dan hak ekstirpasi",
+                        D: "politik adu domba, kontingenten, dan penyerahan wajib"
+                    },
+                    answer: "A",
+                    explanation: "Trias van Deventer dalam Politik Etis (Politik Balas Budi) terdiri atas irigasi (pengairan), edukasi (pendidikan), dan emigrasi/transmigrasi (perpindahan penduduk)."
+                },
+                {
+                    id: 38, displayNo: "A.38", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan tabel berikut tentang Sumpah Pemuda 1928!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Kongres Pemuda II dilaksanakan di Jakarta (Batavia) pada 27–28 Oktober 1928</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Lagu \"Indonesia Raya\" ciptaan W.R. Supratman pertama kali diperdengarkan pada Kongres Pemuda II</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Sumpah Pemuda bertujuan memecah belah organisasi pemuda berdasarkan daerah</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Ikrar Sumpah Pemuda menegaskan satu tanah air, satu bangsa, dan satu bahasa Indonesia</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "S-B-B-S", B: "B-S-B-B", C: "S-S-B-B", D: "B-B-S-B" },
+                    answer: "D",
+                    explanation: "Pernyataan 3 salah karena Sumpah Pemuda justru menyatukan seluruh organisasi pemuda kedaerahan dalam semangat kebangsaan Indonesia. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 39, displayNo: "A.39", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perlawanan rakyat Maluku terhadap kekuasaan Belanda pada tahun 1817 yang berhasil merebut Benteng Duurstede di Saparua dipimpin oleh ....</p>",
+                    options: {
+                        A: "Tuanku Imam Bonjol",
+                        B: "Kapitan Pattimura (Thomas Matulessy)",
+                        C: "Pangeran Antasari",
+                        D: "Sisingamangaraja XII"
+                    },
+                    answer: "B",
+                    explanation: "Kapitan Pattimura (Thomas Matulessy) memimpin rakyat Maluku melawan Belanda dan berhasil merebut Benteng Duurstede di Saparua pada 16 Mei 1817."
+                },
+                {
+                    id: 40, displayNo: "A.40", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Tokoh yang menjahit bendera Sang Saka Merah Putih untuk dikibarkan pada upacara Proklamasi Kemerdekaan Indonesia tanggal 17 Agustus 1945 adalah ....</p>",
+                    options: { A: "R.A. Kartini", B: "Dewi Sartika", C: "Fatmawati", D: "Cut Nyak Dien" },
+                    answer: "C",
+                    explanation: "Ibu Fatmawati (istri Ir. Soekarno) menjahit Bendera Pusaka Sang Saka Merah Putih yang dikibarkan saat Proklamasi 17 Agustus 1945."
+                },
+
+                // --- BAGIAN B: ISIAN SINGKAT (1-10) ---
+                {
+                    id: 41, displayNo: "B.1", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Garis khayal yang memisahkan persebaran fauna Asiatis di bagian barat dengan fauna peralihan di bagian tengah Indonesia disebut garis ....</p>",
+                    acceptedAnswers: ["wallace", "garis wallace"],
+                    answerDisplay: "Wallace",
+                    explanation: "Garis Wallace memisahkan wilayah fauna Asiatis (barat) dan fauna peralihan (tengah), sedangkan Garis Weber memisahkan peralihan dan Australis."
+                },
+                {
+                    id: 42, displayNo: "B.2", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Wilayah laut selebar 200 mil laut dari garis pangkal di mana Indonesia memiliki hak berdaulat atas pemanfaatan sumber daya alamnya disebut ....</p>",
+                    acceptedAnswers: ["zee", "zona ekonomi eksklusif"],
+                    answerDisplay: "Zona Ekonomi Eksklusif (ZEE)",
+                    explanation: "Zona Ekonomi Eksklusif (ZEE) berjarak 200 mil laut dari garis pangkal."
+                },
+                {
+                    id: 43, displayNo: "B.3", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Pengikisan daratan pantai oleh hempasan gelombang dan arus laut secara terus-menerus disebut ....</p>",
+                    acceptedAnswers: ["abrasi", "abrasi pantai"],
+                    answerDisplay: "abrasi",
+                    explanation: "Abrasi adalah pengikisan pantai akibat tenaga gelombang dan arus laut, yang dapat dicegah antara lain dengan menanam mangrove."
+                },
+                {
+                    id: 44, displayNo: "B.4", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Percampuran dua budaya atau lebih yang menghasilkan budaya baru tanpa menghilangkan ciri khas budaya aslinya disebut ....</p>",
+                    acceptedAnswers: ["akulturasi"],
+                    answerDisplay: "akulturasi",
+                    explanation: "Akulturasi memadukan budaya tanpa menghilangkan ciri khas budaya asli (berbeda dengan asimilasi yang meleburkan ciri asli)."
+                },
+                {
+                    id: 45, displayNo: "B.5", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Orang atau badan usaha yang berperan menyalurkan barang dari produsen kepada konsumen disebut ....</p>",
+                    acceptedAnswers: ["distributor"],
+                    answerDisplay: "distributor",
+                    explanation: "Pelaku produksi disebut produsen, pelaku distribusi disebut distributor, dan pelaku konsumsi disebut konsumen."
+                },
+                {
+                    id: 46, displayNo: "B.6", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Kegiatan menjual atau mengirimkan barang dan jasa dari dalam negeri ke luar negeri disebut ....</p>",
+                    acceptedAnswers: ["ekspor"],
+                    answerDisplay: "ekspor",
+                    explanation: "Ekspor adalah kegiatan menjual barang/jasa ke luar negeri; kebalikannya adalah impor."
+                },
+                {
+                    id: 47, displayNo: "B.7", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Menteri Luar Negeri Indonesia yang ikut menandatangani Deklarasi Bangkok pada 8 Agustus 1967 adalah ....</p>",
+                    acceptedAnswers: ["adam malik"],
+                    answerDisplay: "Adam Malik",
+                    explanation: "Adam Malik mewakili Indonesia menandatangani Deklarasi Bangkok bersama Tun Abdul Razak, S. Rajaratnam, Thanat Khoman, dan Narciso Ramos."
+                },
+                {
+                    id: 48, displayNo: "B.8", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Semboyan \"Bhinneka Tunggal Ika\" berasal dari Kitab Sutasoma yang ditulis pada masa Kerajaan Majapahit oleh ....</p>",
+                    acceptedAnswers: ["empu tantular", "mpu tantular"],
+                    answerDisplay: "Empu Tantular",
+                    explanation: "Kitab Sutasoma ditulis oleh Empu Tantular pada masa kejayaan Majapahit (pemerintahan Raja Hayam Wuruk)."
+                },
+                {
+                    id: 49, displayNo: "B.9", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Bapak Pendidikan Nasional Indonesia yang mendirikan Perguruan Taman Siswa pada tahun 1922 adalah ....</p>",
+                    acceptedAnswers: ["ki hajar dewantara", "ki hadjar dewantara", "suwardi suryaningrat", "soewardi soerjaningrat"],
+                    answerDisplay: "Ki Hajar Dewantara",
+                    explanation: "Ki Hajar Dewantara (Raden Mas Soewardi Soerjaningrat) mendirikan Taman Siswa pada 3 Juli 1922 dan hari lahirnya (2 Mei) diperingati sebagai Hari Pendidikan Nasional."
+                },
+                {
+                    id: 50, displayNo: "B.10", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Pembacaan teks Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 dilaksanakan di Jalan Pegangsaan Timur No. 56, kota ....</p>",
+                    acceptedAnswers: ["jakarta", "kota jakarta"],
+                    answerDisplay: "Jakarta",
+                    explanation: "Proklamasi dibacakan oleh Ir. Soekarno didampingi Drs. Moh. Hatta di kediaman Soekarno, Jalan Pegangsaan Timur No. 56, Jakarta."
+                }
+            ]
+        };
+
+        var QUESTIONS = QUESTION_PACKS.paket2;
 
         // =========================================================================
         // 2. STATE & ELEMEN DOM
@@ -2073,6 +2626,8 @@
 
         var state = {
             studentName: "",
+            packKey: "paket2",
+            packTitle: PACK_LABELS.paket2,
             currentIndex: 0,
             answers: {},
             flagged: {},
@@ -2089,6 +2644,7 @@
             viewResult: document.getElementById("view-result"),
 
             inputName: document.getElementById("input-student-name"),
+            inputPack: document.getElementById("input-question-pack"),
             btnStartExam: document.getElementById("btn-start-exam"),
 
             examStudentInfo: document.getElementById("exam-student-info"),
@@ -2232,8 +2788,11 @@
         // =========================================================================
         // 4. ALUR UJIAN
         // =========================================================================
-        function startExam(name) {
+        function startExam(name, packKey) {
             state.studentName = name.trim();
+            state.packKey = QUESTION_PACKS[packKey] ? packKey : "paket2";
+            state.packTitle = PACK_LABELS[state.packKey] || "Paket 2 (Alternatif)";
+            QUESTIONS = QUESTION_PACKS[state.packKey];
             state.currentIndex = 0;
             state.answers = {};
             state.flagged = {};
@@ -2242,7 +2801,7 @@
             state.gradedResults = [];
             state.activeReviewFilter = "all";
 
-            el.examStudentInfo.textContent = state.studentName;
+            el.examStudentInfo.textContent = state.studentName + " • " + state.packTitle;
             el.viewStart.classList.add("hidden");
             el.viewResult.classList.add("hidden");
             el.viewExam.classList.remove("hidden");
@@ -2514,7 +3073,7 @@
             var secsSpent = timeSpentSeconds % 60;
 
             el.resStudentName.textContent = state.studentName;
-            el.resStudentMeta.textContent = "Waktu pengerjaan: " + minsSpent + " menit " + secsSpent + " detik";
+            el.resStudentMeta.textContent = state.packTitle + " • Waktu pengerjaan: " + minsSpent + " menit " + secsSpent + " detik";
             el.resFinalScore.textContent = String(finalScore);
             el.resCorrectCount.textContent = String(correctCount);
             el.resWrongCount.textContent = String(wrongCount);
@@ -2673,6 +3232,7 @@
         // =========================================================================
         el.btnStartExam.addEventListener("click", function () {
             var name = String(el.inputName.value || "").trim();
+            var packKey = el.inputPack ? el.inputPack.value : "paket2";
             if (!name) {
                 showModal({
                     title: "Pilih Nama Siswa",
@@ -2682,7 +3242,7 @@
                 });
                 return;
             }
-            startExam(name);
+            startExam(name, packKey);
         });
 
         el.btnPrev.addEventListener("click", function () {
