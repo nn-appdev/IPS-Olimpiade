@@ -1296,7 +1296,8 @@
                     </label>
                     <div class="select-wrap">
                         <select id="input-question-pack" class="form-select">
-                            <option value="paket2" selected>Paket 2 — Soal Alternatif (Baru)</option>
+                            <option value="paket3" selected>Paket 3 — Soal HOTS (Penalaran Tinggi)</option>
+                            <option value="paket2">Paket 2 — Soal Alternatif</option>
                             <option value="paket1">Paket 1 — Soal Utama (Lampiran)</option>
                         </select>
                         <div class="select-arrow">
@@ -1528,11 +1529,12 @@
         })();
 
         // =========================================================================
-        // 1. BANK SOAL LENGKAP (PAKET 1: LAMPIRAN & PAKET 2: ALTERNATIF BARU)
+        // 1. BANK SOAL LENGKAP (PAKET 1: LAMPIRAN, PAKET 2: ALTERNATIF, PAKET 3: HOTS)
         // =========================================================================
         var PACK_LABELS = {
             paket1: "Paket 1 (Utama)",
-            paket2: "Paket 2 (Alternatif)"
+            paket2: "Paket 2 (Alternatif)",
+            paket3: "Paket 3 (HOTS)"
         };
 
         var QUESTION_PACKS = {
@@ -2614,10 +2616,582 @@
                     answerDisplay: "Jakarta",
                     explanation: "Proklamasi dibacakan oleh Ir. Soekarno didampingi Drs. Moh. Hatta di kediaman Soekarno, Jalan Pegangsaan Timur No. 56, Jakarta."
                 }
+            ],
+
+            // =====================================================================
+            // PAKET 3: 50 SOAL HOTS (PENALARAN, STUDI KASUS, ANALISIS & HITUNGAN)
+            // =====================================================================
+            paket3: [
+                // --- BAGIAN A: PILIHAN JAMAK (1-10: GEOGRAFI DAN SUMBER DAYA ALAM) ---
+                {
+                    id: 1, displayNo: "A.1", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Sebuah perusahaan asing melakukan pengeboran minyak bumi di dasar laut pada jarak 180 mil laut dari garis pangkal Indonesia tanpa izin, dengan alasan kapal asing bebas berlayar di perairan tersebut. Analisis hukum laut internasional (UNCLOS 1982) yang paling tepat adalah ....</p>",
+                    options: {
+                        A: "perusahaan tersebut benar karena jarak 180 mil laut sudah termasuk laut bebas",
+                        B: "perusahaan tersebut salah karena 180 mil laut berada di ZEE, di mana kapal asing boleh melintas tetapi hak eksplorasi sumber daya alam tetap milik Indonesia",
+                        C: "perusahaan tersebut salah karena jarak 180 mil laut masih termasuk laut teritorial yang tertutup total bagi kapal asing",
+                        D: "perusahaan tersebut benar karena di ZEE Indonesia hanya berhak atas ikan, bukan sumber daya dasar laut"
+                    },
+                    answer: "B",
+                    explanation: "Jarak 180 mil laut berada dalam batas Zona Ekonomi Eksklusif (200 mil laut). Di ZEE, negara lain memiliki kebebasan berlayar, tetapi hak berdaulat untuk mengeksplorasi dan mengelola sumber daya alam (hayati maupun nonhayati) sepenuhnya milik Indonesia."
+                },
+                {
+                    id: 2, displayNo: "A.2", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Pasangkan provinsi berikut dengan ibu kota beserta ciri geografisnya yang tepat!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th>Provinsi</th><th>Ibu Kota &amp; Ciri Geografis</th></tr></thead><tbody>" +
+                        "<tr><td>(1) Kalimantan Tengah</td><td>(A) Palu — wilayah sesar aktif dekat garis khatulistiwa</td></tr>" +
+                        "<tr><td>(2) Sulawesi Tengah</td><td>(B) Mataram — berada di Pulau Lombok dekat Gunung Rinjani</td></tr>" +
+                        "<tr><td>(3) Papua Barat Daya</td><td>(C) Palangka Raya — memiliki kawasan hutan gambut luas</td></tr>" +
+                        "<tr><td>(4) Nusa Tenggara Barat</td><td>(D) Sorong — gerbang utama menuju kepulauan Raja Ampat</td></tr>" +
+                        "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                    options: { A: "1C, 2B, 3D, dan 4A", B: "1A, 2C, 3D, dan 4B", C: "1C, 2A, 3D, dan 4B", D: "1D, 2A, 3C, dan 4B" },
+                    answer: "C",
+                    explanation: "Kalimantan Tengah–Palangka Raya (1C), Sulawesi Tengah–Palu (2A), Papua Barat Daya–Sorong (3D), dan Nusa Tenggara Barat–Mataram (4B)."
+                },
+                {
+                    id: 3, displayNo: "A.3", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Pada sebuah peta berskala 1 : 2.000.000, jarak antara Kota X dan Kota Y adalah 6 cm. Sebuah bus berangkat dari Kota X pukul 07.30 WIB menuju Kota Y dengan kecepatan rata-rata 60 km/jam tanpa berhenti. Bus tersebut akan tiba di Kota Y pada pukul ....</p>",
+                    options: { A: "08.30 WIB", B: "09.00 WIB", C: "09.30 WIB", D: "10.30 WIB" },
+                    answer: "C",
+                    explanation: "Jarak sebenarnya = 6 cm × 2.000.000 = 12.000.000 cm = 120 km. Waktu tempuh = 120 km : 60 km/jam = 2 jam. Jadi bus tiba pukul 07.30 + 2 jam = 09.30 WIB."
+                },
+                {
+                    id: 4, displayNo: "A.4", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan tabel analisis lingkungan wilayah hulu dan pesisir berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Alih fungsi hutan mangrove menjadi tambak tanpa sabuk hijau meningkatkan risiko abrasi dan intrusi air laut</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Penebangan hutan secara liar di daerah hulu hanya berdampak pada desa pegunungan dan tidak memengaruhi daerah hilir</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Pembuatan sumur resapan dan biopori di perkotaan dataran rendah membantu mengurangi genangan banjir</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Pengambilan air tanah secara berlebihan di kota pesisir dapat memicu penurunan permukaan tanah</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-S-B", D: "B-S-B-B" },
+                    answer: "D",
+                    explanation: "Pernyataan 2 salah karena kerusakan hutan di daerah hulu mengurangi daya serap air hujan sehingga memicu banjir bandang dan pendangkalan sungai di daerah hilir. Pernyataan 1, 3, dan 4 benar."
+                },
+                {
+                    id: 5, displayNo: "A.5", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Mengapa Pulau Sulawesi dan Kepulauan Nusa Tenggara memiliki banyak satwa endemik unik seperti anoa, babirusa, dan komodo yang tidak ditemukan di Sumatra maupun Papua?</p>",
+                    options: {
+                        A: "Karena wilayah tersebut merupakan zona peralihan yang sejak zaman es terpisah oleh palung laut dalam dari Paparan Sunda dan Paparan Sahul",
+                        B: "Karena suhu udara di Sulawesi lebih dingin dibandingkan puncak pegunungan salju di Papua",
+                        C: "Karena seluruh satwa unik tersebut didatangkan oleh pedagang Eropa pada masa kolonial",
+                        D: "Karena Sumatra dan Papua tidak memiliki hutan hujan tropis sebagai habitat satwa"
+                    },
+                    answer: "A",
+                    explanation: "Pada zaman es, Sumatra-Jawa-Kalimantan menyatu dengan Asia (Paparan Sunda) dan Papua menyatu dengan Australia (Paparan Sahul), sedangkan Sulawesi dan Nusa Tenggara tetap terisolasi oleh laut dalam sehingga berkembang fauna endemik peralihan."
+                },
+                {
+                    id: 6, displayNo: "A.6", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan pernyataan berikut mengenai keterkaitan iklim dan aktivitas penduduk Indonesia!</p>" +
+                        "<ol>" +
+                        "<li>(1) Pada periode Oktober–Maret, angin muson barat yang kaya uap air mendorong petani padi tadah hujan memulai masa tanam</li>" +
+                        "<li>(2) Nelayan tradisional memanfaatkan angin darat pada malam hari untuk berangkat melaut</li>" +
+                        "<li>(3) Petani garam di pesisir mencapai produksi puncak saat puncak musim hujan di bulan Januari</li>" +
+                        "<li>(4) Kemarau panjang akibat El Niño dapat meningkatkan risiko kekeringan dan kebakaran lahan gambut</li>" +
+                        "<li>(5) Letak astronomis Indonesia di lintang tinggi menyebabkan perbedaan panjang siang dan malam sangat ekstrem</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (2), dan (3)", B: "(1), (2), dan (4)", C: "(2), (3), dan (5)", D: "(1), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Pernyataan 3 salah karena produksi garam membutuhkan panas matahari (puncak musim kemarau). Pernyataan 5 salah karena Indonesia berada di lintang rendah (khatulistiwa) sehingga panjang siang dan malam hampir sama sepanjang tahun. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 7, displayNo: "A.7", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Pulau Jawa memiliki lahan pertanian yang sangat subur dan kepadatan penduduk yang tinggi.</td><td>Sebagian besar wilayah Pulau Jawa dilalui jalur gunung api aktif yang menghasilkan material abu vulkanik kaya unsur hara.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "A",
+                    explanation: "Aktivitas gunung api aktif (B) menyuburkan tanah di Pulau Jawa sehingga mendukung pertanian dan menarik konsentrasi penduduk yang tinggi (A). Keduanya benar dan saling berhubungan."
+                },
+                {
+                    id: 8, displayNo: "A.8", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Sebuah daerah memiliki cadangan batu bara di bawah kawasan hutan lindung yang menjadi sumber mata air utama bagi tiga kecamatan. Kebijakan pengelolaan sumber daya alam berkelanjutan yang paling tepat adalah ....</p>",
+                    options: {
+                        A: "menambang seluruh batu bara secepatnya agar pendapatan daerah meningkat drastis dalam setahun",
+                        B: "mempertahankan fungsi hutan lindung sebagai penyangga air serta mengembangkan ekowisata dan energi terbarukan",
+                        C: "membakar kawasan hutan lindung agar biaya pembukaan lahan tambang menjadi lebih murah",
+                        D: "memindahkan seluruh penduduk tiga kecamatan agar aktivitas tambang berjalan tanpa hambatan"
+                    },
+                    answer: "B",
+                    explanation: "Prinsip pembangunan berkelanjutan mengutamakan keseimbangan ekologi dan kebutuhan jangka panjang generasi mendatang. Melindungi sumber mata air jauh lebih vital daripada keuntungan tambang sesaat yang merusak lingkungan."
+                },
+                {
+                    id: 9, displayNo: "A.9", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Wilayah Indonesia membentang dari 95° BT hingga 141° BT (rentang 46° bujur). Jika setiap 15° bujur setara dengan selisih waktu 1 jam, dampak langsung dari bentang bujur tersebut adalah ....</p>",
+                    options: {
+                        A: "Indonesia hanya memiliki dua musim yaitu hujan dan kemarau",
+                        B: "Indonesia terbagi menjadi tiga zona waktu: WIB, WITA, dan WIT",
+                        C: "Indonesia memiliki keanekaragaman fauna subtropis",
+                        D: "suhu udara di seluruh wilayah Indonesia seragam setiap jam"
+                    },
+                    answer: "B",
+                    explanation: "Garis bujur menentukan pembagian zona waktu. Rentang 46° bujur dibagi 15° menghasilkan sekitar 3 jam selisih waktu, sehingga Indonesia dibagi menjadi 3 wilayah waktu (WIB, WITA, dan WIT)."
+                },
+                {
+                    id: 10, displayNo: "A.10", section: "A", type: "mcq", topic: "Geografi & SDA",
+                    html: "<p>Sebuah pesawat lepas landas dari Bandara Hasanuddin, Makassar (WITA) pukul 08.15 WITA menuju Jakarta (WIB) dengan lama penerbangan 2 jam 25 menit. Pesawat tersebut akan mendarat di Jakarta pada pukul ....</p>",
+                    options: { A: "09.40 WIB", B: "10.40 WIB", C: "11.40 WIB", D: "08.40 WIB" },
+                    answer: "A",
+                    explanation: "Konversikan waktu berangkat ke WIB terlebih dahulu: 08.15 WITA = 07.15 WIB (selisih 1 jam). Lalu tambahkan lama penerbangan: 07.15 + 2 jam 25 menit = 09.40 WIB."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (11-20: SOSIAL DAN BUDAYA) ---
+                {
+                    id: 11, displayNo: "A.11", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan tabel analisis pelanggaran norma berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Pengendara yang menerobos lampu merah melanggar norma hukum dan dapat dikenai sanksi tilang</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Siswa yang menyontek lalu merasa bersalah dan gelisah mengalami sanksi norma kesusilaan</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Tidak menyapa tetangga saat berpapasan merupakan pelanggaran norma hukum yang diancam pidana penjara</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Pelanggaran norma kesopanan dapat menimbulkan sanksi berupa teguran atau celaan dari masyarakat</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "B-B-B-S" },
+                    answer: "A",
+                    explanation: "Pernyataan 3 salah karena tidak menyapa tetangga termasuk pelanggaran norma kesopanan (sanksinya celaan sosial), bukan norma hukum. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 12, displayNo: "A.12", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Kemajuan media sosial memudahkan generasi muda memperkenalkan kesenian daerah Indonesia ke mancanegara.</td><td>Globalisasi selalu menyebabkan seluruh budaya daerah di Indonesia punah tanpa bisa diselamatkan.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "C",
+                    explanation: "A benar. B salah karena mengandung kata mutlak \"selalu\" dan \"seluruh\": globalisasi justru bisa menjadi sarana pelestarian dan promosi budaya daerah jika dimanfaatkan secara kreatif."
+                },
+                {
+                    id: 13, displayNo: "A.13", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Di sebuah desa multietnis, warga pendatang dan warga asli sempat berselisih mengenai jadwal penggunaan balai desa. Kepala desa mempertemukan keduanya sehingga disepakati pembagian jadwal bergiliran serta kegiatan festival budaya bersama. Perhatikan pernyataan berikut!</p>" +
+                        "<ol>" +
+                        "<li>(1) Pembagian jadwal bergiliran mencerminkan akomodasi berbentuk kompromi</li>" +
+                        "<li>(2) Festival budaya bersama mendorong proses integrasi sosial antarwarga</li>" +
+                        "<li>(3) Peristiwa tersebut membuktikan bahwa perbedaan budaya pasti memicu perpecahan permanen</li>" +
+                        "<li>(4) Peran kepala desa merupakan contoh pengendalian konflik sosial secara damai</li>" +
+                        "<li>(5) Kesepakatan tersebut termasuk bentuk kontravensi yang merugikan masyarakat</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (3), dan (5)", B: "(1), (2), dan (4)", C: "(2), (3), dan (4)", D: "(3), (4), dan (5)" },
+                    answer: "B",
+                    explanation: "Kompromi (saling mengurangi tuntutan untuk jadwal bergiliran), mediasi oleh kepala desa, dan festival bersama mendorong integrasi sosial. Pernyataan 3 dan 5 salah."
+                },
+                {
+                    id: 14, displayNo: "A.14", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Pasangkan kearifan lokal Nusantara dengan fungsi sosial atau ekologisnya!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th>Kearifan Lokal</th><th>Fungsi Sosial / Ekologis</th></tr></thead><tbody>" +
+                        "<tr><td>(1) Subak (Bali)</td><td>(A) Larangan sementara memanen hasil laut/hutan agar populasi pulih</td></tr>" +
+                        "<tr><td>(2) Sasi (Maluku &amp; Papua)</td><td>(B) Sistem tolong-menolong dan kerja bakti bersama warga</td></tr>" +
+                        "<tr><td>(3) Leuit / Lumbung (Baduy)</td><td>(C) Pengaturan irigasi sawah secara adil berbasis gotong royong</td></tr>" +
+                        "<tr><td>(4) Mapalus (Minahasa)</td><td>(D) Penyimpanan cadangan pangan untuk menghadapi masa paceklik</td></tr>" +
+                        "</tbody></table></div><p>Pasangan yang tepat adalah ....</p>",
+                    options: { A: "1C, 2B, 3D, dan 4A", B: "1A, 2C, 3D, dan 4B", C: "1C, 2A, 3B, dan 4D", D: "1C, 2A, 3D, dan 4B" },
+                    answer: "D",
+                    explanation: "Subak (Bali) mengatur irigasi sawah (1C), Sasi (Maluku & Papua) menjaga kelestarian SDA (2A), Leuit (Baduy) menyimpan cadangan padi (3D), dan Mapalus (Minahasa) adalah gotong royong warga (4B)."
+                },
+                {
+                    id: 15, displayNo: "A.15", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Rumah Honai di pegunungan Papua berbentuk bulat dengan atap jerami tebal tanpa jendela besar, sedangkan Rumah Panggung di Kalimantan dan Sumatra dibangun tinggi di atas tiang kayu. Perbedaan arsitektur tersebut paling tepat dijelaskan sebagai ....</p>",
+                    options: {
+                        A: "bentuk adaptasi masyarakat terhadap kondisi iklim, suhu, dan lingkungan geografis setempat",
+                        B: "ketidakmampuan masyarakat tradisional mengenal bentuk bangunan persegi",
+                        C: "larangan adat untuk memanfaatkan bahan bangunan dari alam sekitar",
+                        D: "peniruan gaya arsitektur bangunan modern dari negara-negara Eropa"
+                    },
+                    answer: "A",
+                    explanation: "Honai dirancang tertutup dan beratap jerami untuk menahan suhu dingin pegunungan Papua, sedangkan rumah panggung melindungi penghuni dari banjir, kelembapan tanah, dan hewan buas di wilayah sungai/hutan."
+                },
+                {
+                    id: 16, displayNo: "A.16", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan pernyataan berikut tentang sinergi lembaga sosial dalam mencegah perundungan (<em>bullying</em>) di kalangan pelajar!</p>" +
+                        "<ol>" +
+                        "<li>(1) Lembaga keluarga menanamkan empati dan mengawasi pola komunikasi anak sejak dini</li>" +
+                        "<li>(2) Lembaga pendidikan menerapkan aturan sekolah ramah anak dan layanan konseling</li>" +
+                        "<li>(3) Lembaga agama mengajarkan nilai kasih sayang serta saling menghormati sesama</li>" +
+                        "<li>(4) Pencegahan perundungan hanya menjadi tanggung jawab aparat kepolisian semata</li>" +
+                        "<li>(5) Lembaga sosial tidak saling berkaitan dalam membentuk karakter anak</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (2), dan (3)", B: "(1), (3), dan (4)", C: "(2), (4), dan (5)", D: "(3), (4), dan (5)" },
+                    answer: "A",
+                    explanation: "Pencegahan perundungan memerlukan kerja sama keluarga, sekolah, dan lembaga agama (1, 2, 3). Pernyataan 4 salah (\"hanya\") dan pernyataan 5 salah karena lembaga sosial saling melengkapi."
+                },
+                {
+                    id: 17, displayNo: "A.17", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Perhatikan tabel berikut tentang dinamika sosial dan keberagaman di Indonesia!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Seorang anak petani yang tekun belajar hingga menjadi dokter merupakan contoh mobilitas sosial vertikal naik</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Keberagaman bahasa daerah perlu dilestarikan berdampingan dengan bahasa Indonesia sebagai bahasa pemersatu</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Sikap primordialisme berlebihan dan merendahkan suku lain dapat memperkuat persatuan bangsa</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Arsitektur Masjid Menara Kudus yang memadukan unsur Hindu-Jawa dan Islam merupakan contoh akulturasi</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "S-S-B-B" },
+                    answer: "A",
+                    explanation: "Pernyataan 3 salah karena primordialisme berlebihan (fanatisme sempit) justru memicu konflik dan melemahkan persatuan bangsa. Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 18, displayNo: "A.18", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Seni pertunjukan Wayang Kulit di Jawa pada masa Walisongo digunakan untuk menyebarkan ajaran Islam dengan tetap mempertahankan bentuk boneka kulit dan iringan gamelan Jawa. Proses perpaduan budaya tersebut termasuk ....</p>",
+                    options: {
+                        A: "asimilasi karena seluruh unsur budaya Jawa hilang total",
+                        B: "akulturasi karena unsur budaya baru berpadu tanpa menghilangkan ciri khas budaya asli",
+                        C: "konflik budaya karena masyarakat menolak kesenian tradisional",
+                        D: "disorganisasi sosial karena mengubah seluruh tatanan masyarakat"
+                    },
+                    answer: "B",
+                    explanation: "Akulturasi terjadi ketika dua kebudayaan bertemu dan berpadu menghasilkan bentuk baru tanpa menghilangkan ciri khas kebudayaan aslinya (wayang dan gamelan tetap ada, diisi nilai-nilai Islam)."
+                },
+                {
+                    id: 19, displayNo: "A.19", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Saat melihat kabar gempa bumi di media sosial yang belum jelas sumbernya, Dimas memeriksa informasi resmi BMKG terlebih dahulu sebelum membagikannya, lalu mengajak teman-temannya menggalang donasi melalui lembaga terpercaya. Sikap Dimas mencerminkan ....</p>",
+                    options: {
+                        A: "sikap acuh tak acuh terhadap korban bencana",
+                        B: "literasi informasi yang bijak sekaligus kepedulian sosial",
+                        C: "upaya mencari popularitas semata di media sosial",
+                        D: "sikap pasif terhadap kemajuan teknologi"
+                    },
+                    answer: "B",
+                    explanation: "Memverifikasi kebenaran berita mencegah penyebaran hoaks (literasi digital/informasi), sedangkan menggalang donasi melalui lembaga terpercaya menunjukkan kepedulian dan solidaritas sosial."
+                },
+                {
+                    id: 20, displayNo: "A.20", section: "A", type: "mcq", topic: "Sosial & Budaya",
+                    html: "<p>Warga sebuah perumahan menuntut pemerintah daerah segera memperbaiki jalan lingkungan yang rusak, tetapi sebagian warga masih membuang sampah ke selokan sehingga air meluap dan mempercepat kerusakan aspal. Evaluasi yang paling tepat terhadap situasi tersebut adalah ....</p>",
+                    options: {
+                        A: "warga sudah tepat karena menuntut hak lebih utama daripada menjaga fasilitas umum",
+                        B: "pemerintah tidak perlu lagi memperbaiki jalan tersebut selamanya",
+                        C: "tuntutan hak atas jalan yang baik harus diimbangi kewajiban warga menjaga kebersihan saluran air",
+                        D: "kerusakan jalan tidak berkaitan sama sekali dengan saluran air yang tersumbat"
+                    },
+                    answer: "C",
+                    explanation: "Hak memperoleh infrastruktur yang baik harus berjalan seimbang dengan kewajiban menjaga lingkungan dan fasilitas umum agar jalan tidak cepat rusak kembali."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (21-30: ASEAN DAN EKONOMI) ---
+                {
+                    id: 21, displayNo: "A.21", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Singapura memiliki luas wilayah sangat kecil dan hampir tidak memiliki sumber daya tambang maupun lahan pertanian luas, tetapi memiliki pendapatan per kapita tertinggi di ASEAN. Faktor utama yang menjelaskan keunggulan ekonomi Singapura adalah ....</p>",
+                    options: {
+                        A: "posisinya yang strategis di jalur pelayaran Selat Malaka, pengembangan pelabuhan transit, jasa keuangan, dan kualitas SDM unggul",
+                        B: "luasnya perkebunan kelapa sawit dan ekspor batu bara terbesar di Asia Tenggara",
+                        C: "jumlah penduduk yang paling banyak di kawasan ASEAN sehingga upah buruh murah",
+                        D: "letaknya yang terkurung daratan sehingga bebas dari biaya pengamanan laut"
+                    },
+                    answer: "A",
+                    explanation: "Keterbatasan SDA diatasi Singapura dengan mengoptimalkan letak strategis di Selat Malaka sebagai pusat perdagangan transit, industri berteknologi tinggi, jasa keuangan, dan SDM berkualitas."
+                },
+                {
+                    id: 22, displayNo: "A.22", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Perhatikan tabel berikut tentang bentuk kerja sama ASEAN!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>AFTA bertujuan meningkatkan daya saing ekonomi kawasan melalui pengurangan hambatan tarif perdagangan antarnegara ASEAN</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>ZOPFAN merupakan kesepakatan negara-negara ASEAN untuk mewujudkan Asia Tenggara sebagai kawasan damai, bebas, dan netral</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Kerja sama ASEAN hanya terbatas pada ajang olahraga SEA Games dan tidak mencakup pendidikan maupun penanggulangan bencana</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Pertukaran pelajar dan beasiswa antaruniversitas ASEAN merupakan wujud kerja sama bidang pendidikan dan sosial-budaya</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "B-B-S-B", B: "S-B-B-S", C: "B-S-B-B", D: "B-B-B-S" },
+                    answer: "A",
+                    explanation: "Pernyataan 3 salah karena kata \"hanya\": ASEAN bekerja sama di banyak bidang termasuk ekonomi, politik-keamanan, pendidikan, dan penanggulangan bencana (AHA Centre). Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 23, displayNo: "A.23", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Ketika terjadi kebakaran hutan dan lahan besar di sebagian wilayah Asia Tenggara, asap tebal dapat melintasi batas negara hingga mengganggu penerbangan dan kesehatan warga negara tetangga. Langkah kerja sama ASEAN yang paling tepat adalah ....</p>",
+                    options: {
+                        A: "memutus seluruh hubungan diplomatik antarnegara anggota ASEAN",
+                        B: "memperkuat perjanjian penanganan polusi asap lintas batas melalui pencegahan bersama, pemantauan satelit, dan bantuan pemadaman",
+                        C: "membiarkan satu negara menanganinya sendiri tanpa komunikasi regional",
+                        D: "menghentikan seluruh kegiatan pertanian di seluruh kawasan Asia Tenggara"
+                    },
+                    answer: "B",
+                    explanation: "Masalah lingkungan lintas batas (transboundary haze) diselesaikan melalui kolaborasi regional seperti ASEAN Agreement on Transboundary Haze Pollution, pemantauan titik api bersama, dan bantuan teknis."
+                },
+                {
+                    id: 24, displayNo: "A.24", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Petani menjual biji kopi mentah seharga Rp40.000/kg. Koperasi desa kemudian mengolahnya menjadi kopi bubuk kemasan berlabel organik dan menjualnya seharga Rp110.000/kg hingga menembus pasar ekspor. Dampak ekonomi utama dari langkah koperasi tersebut adalah ....</p>",
+                    options: {
+                        A: "menurunkan harga jual hasil pertanian masyarakat desa",
+                        B: "menciptakan nilai tambah produk dan meningkatkan pendapatan petani",
+                        C: "menghilangkan peran petani sebagai penghasil bahan baku",
+                        D: "meningkatkan ketergantungan desa terhadap produk impor"
+                    },
+                    answer: "B",
+                    explanation: "Pengolahan bahan mentah menjadi produk jadi berkualitas (hilirisasi/nilai tambah) meningkatkan harga jual, memperluas pasar, dan menaikkan kesejahteraan petani anggota koperasi."
+                },
+                {
+                    id: 25, displayNo: "A.25", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Menjelang hari raya, permintaan cabai merah meningkat tajam, sementara pasokan dari daerah sentra pertanian berkurang akibat curah hujan ekstrem yang merusak tanaman. Dampak ekonomi yang paling mungkin terjadi di pasar adalah ....</p>",
+                    options: {
+                        A: "harga cabai merah cenderung naik karena permintaan melebihi ketersediaan barang",
+                        B: "harga cabai merah turun drastis karena pembeli tidak membutuhkan cabai",
+                        C: "jumlah cabai di pasar melimpah sehingga pedagang membagikan secara gratis",
+                        D: "harga cabai tidak pernah berubah meskipun stok sangat langka"
+                    },
+                    answer: "A",
+                    explanation: "Sesuai hukum permintaan dan penawaran, ketika permintaan naik sementara penawaran (stok barang) turun, terjadi kelangkaan sehingga harga barang cenderung meningkat."
+                },
+                {
+                    id: 26, displayNo: "A.26", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Jika suatu negara secara terus-menerus mengimpor barang konsumsi jauh lebih besar daripada nilai ekspornya dalam jangka panjang, dampak yang perlu diwaspadai adalah ....</p>",
+                    options: {
+                        A: "cadangan devisa negara berkurang dan industri dalam negeri tertekan persaingan produk impor",
+                        B: "seluruh produk dalam negeri otomatis menjadi yang paling laris di pasar dunia",
+                        C: "nilai ekspor otomatis menjadi lebih besar daripada nilai impor setiap tahun",
+                        D: "lapangan kerja di pabrik dalam negeri meningkat tanpa batas"
+                    },
+                    answer: "A",
+                    explanation: "Impor yang terus melampaui ekspor (defisit perdagangan) menguras devisa negara dan dapat melemahkan daya saing produsen serta penyerapan tenaga kerja di dalam negeri."
+                },
+                {
+                    id: 27, displayNo: "A.27", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Sebuah jaket dibanderol Rp200.000. Toko A menawarkan diskon 30%. Toko B menawarkan diskon 20% ditambah potongan langsung Rp15.000 setelah diskon. Pernyataan perbandingan harga yang tepat adalah ....</p>",
+                    options: {
+                        A: "Toko A lebih murah Rp5.000 dibandingkan Toko B",
+                        B: "Toko B lebih murah Rp5.000 dibandingkan Toko A",
+                        C: "Harga di Toko A dan Toko B sama-sama Rp145.000",
+                        D: "Toko B lebih murah Rp15.000 dibandingkan Toko A"
+                    },
+                    answer: "A",
+                    explanation: "Toko A = Rp200.000 × 70% = Rp140.000. Toko B = (Rp200.000 × 80%) − Rp15.000 = Rp160.000 − Rp15.000 = Rp145.000. Jadi Toko A lebih murah Rp5.000."
+                },
+                {
+                    id: 28, displayNo: "A.28", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Lima tahun lalu, uang Rp10.000 dapat membeli 2 porsi jajanan sekolah. Sekarang, uang Rp10.000 hanya cukup untuk membeli 1 porsi jajanan yang sama. Peristiwa ekonomi tersebut menggambarkan terjadinya ....</p>",
+                    options: {
+                        A: "deflasi karena harga barang turun terus-menerus",
+                        B: "inflasi, yaitu kenaikan harga barang secara umum yang menurunkan daya beli uang",
+                        C: "barter karena masyarakat tidak lagi menggunakan uang rupiah",
+                        D: "monopoli karena hanya ada satu pembeli di sekolah"
+                    },
+                    answer: "B",
+                    explanation: "Inflasi adalah kenaikan harga barang dan jasa secara umum dalam jangka waktu tertentu, sehingga dengan nominal uang yang sama jumlah barang yang bisa dibeli menjadi lebih sedikit (daya beli menurun)."
+                },
+                {
+                    id: 29, displayNo: "A.29", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Bu Rani memproduksi 50 kotak kue dengan total biaya bahan dan kemasan Rp400.000. Sebanyak 45 kotak berhasil terjual dengan harga Rp12.000 per kotak, sedangkan 5 kotak tidak terjual. Keuntungan bersih yang diperoleh Bu Rani adalah ....</p>",
+                    options: { A: "Rp100.000", B: "Rp140.000", C: "Rp200.000", D: "Rugi Rp60.000" },
+                    answer: "B",
+                    explanation: "Total pendapatan = 45 × Rp12.000 = Rp540.000. Total biaya produksi = Rp400.000. Keuntungan bersih = Rp540.000 − Rp400.000 = Rp140.000."
+                },
+                {
+                    id: 30, displayNo: "A.30", section: "A", type: "mcq", topic: "ASEAN & Ekonomi",
+                    html: "<p>Bima memiliki uang Rp40.000. Ia harus memilih antara membeli buku latihan OSN seharga Rp40.000 atau tiket bioskop seharga Rp40.000. Karena lomba tinggal dua minggu lagi, Bima memilih membeli buku latihan OSN. Kesempatan menonton bioskop yang dikorbankan Bima dalam ilmu ekonomi disebut ....</p>",
+                    options: { A: "biaya produksi", B: "biaya peluang (<em>opportunity cost</em>)", C: "pajak penghasilan", D: "modal usaha" },
+                    answer: "B",
+                    explanation: "Biaya peluang (opportunity cost) adalah nilai dari alternatif terbaik yang harus dikorbankan ketika seseorang memilih suatu keputusan ekonomi karena keterbatasan sumber daya."
+                },
+
+                // --- BAGIAN A: PILIHAN JAMAK (31-40: SEJARAH) ---
+                {
+                    id: 31, displayNo: "A.31", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Pada masa bercocok tanam (Neolitikum), manusia purba mulai hidup menetap (<em>sedenter</em>) dan membentuk perkampungan sederhana.</td><td>Manusia pada masa tersebut sudah mampu mengolah tanah, menanam bahan pangan, dan menjinakkan hewan sehingga tidak lagi sepenuhnya bergantung pada berburu.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "A",
+                    explanation: "Kemampuan memproduksi makanan sendiri lewat bercocok tanam dan beternak (food producing) pada B menyebabkan manusia tidak perlu berpindah-pindah lagi dan mulai menetap (A)."
+                },
+                {
+                    id: 32, displayNo: "A.32", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Prasasti Yupa dari Kerajaan Kutai dan Prasasti Tugu dari Kerajaan Tarumanagara sama-sama ditulis menggunakan huruf Pallawa dan bahasa Sanskerta. Kesimpulan sejarah yang tepat dari fakta tersebut adalah ....</p>",
+                    options: {
+                        A: "kedua kerajaan telah menjalin kontak budaya dengan peradaban India (Hindu) sejak abad ke-4 hingga ke-5 Masehi",
+                        B: "Kerajaan Kutai dan Tarumanagara dipimpin oleh raja yang sama pada waktu bersamaan",
+                        C: "masyarakat Nusantara pada abad ke-4 sudah menggunakan huruf Latin dari Eropa",
+                        D: "kedua prasasti tersebut dibuat pada masa pendudukan Jepang di Indonesia"
+                    },
+                    answer: "A",
+                    explanation: "Penggunaan aksara Pallawa dan bahasa Sanskerta menandai dimulainya zaman sejarah di Nusantara serta bukti masuknya pengaruh kebudayaan India (Hindu) melalui hubungan dagang dan budaya."
+                },
+                {
+                    id: 33, displayNo: "A.33", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut mengenai faktor kejayaan kerajaan-kerajaan maritim besar di Nusantara (seperti Sriwijaya dan Majapahit)!</p>" +
+                        "<ol>" +
+                        "<li>(1) Letak geografis yang strategis di jalur perdagangan maritim antara India dan Tiongkok</li>" +
+                        "<li>(2) Memiliki armada laut yang kuat untuk mengamankan jalur pelayaran</li>" +
+                        "<li>(3) Mengisolasi diri secara total dari pedagang asing agar budaya tidak berubah</li>" +
+                        "<li>(4) Dukungan komoditas bernilai tinggi seperti rempah-rempah, lada, dan beras</li>" +
+                        "<li>(5) Tidak pernah menjalin hubungan diplomatik dengan kerajaan di luar Nusantara</li>" +
+                        "</ol><p>Pernyataan yang tepat adalah ....</p>",
+                    options: { A: "(1), (3), dan (5)", B: "(2), (3), dan (5)", C: "(1), (2), dan (4)", D: "(2), (4), dan (5)" },
+                    answer: "C",
+                    explanation: "Sriwijaya dan Majapahit justru terbuka pada perdagangan internasional dan aktif menjalin diplomasi (misalnya dengan Tiongkok dan India). Faktor kejayaannya meliputi letak strategis, armada laut kuat, dan komoditas unggulan (1, 2, 4)."
+                },
+                {
+                    id: 34, displayNo: "A.34", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Di wilayah Jawa Tengah dan Yogyakarta pada abad ke-8 hingga ke-9 Masehi, Candi Borobudur (Buddha) dan Candi Prambanan (Hindu) berdiri berdekatan dan dibangun dalam kurun waktu yang relatif berdekatan. Fakta sejarah tersebut menunjukkan bahwa ....</p>",
+                    options: {
+                        A: "kehidupan beragama masyarakat Mataram Kuno sudah mengenal sikap toleransi yang tinggi",
+                        B: "masyarakat Mataram Kuno dilarang membangun tempat ibadah di Pulau Jawa",
+                        C: "kedua candi tersebut dibangun oleh pemerintah kolonial Belanda",
+                        D: "Candi Prambanan dan Borobudur difungsikan sebagai benteng perang melawan VOC"
+                    },
+                    answer: "A",
+                    explanation: "Berdirinya candi Hindu dan Buddha secara berdampingan pada masa Dinasti Sanjaya dan Syailendra mencerminkan kerukunan dan toleransi beragama yang telah tumbuh sejak masa Mataram Kuno."
+                },
+                {
+                    id: 35, displayNo: "A.35", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Mengapa agama Islam dapat berkembang relatif cepat dan diterima secara damai oleh masyarakat pesisir Nusantara pada abad ke-13 hingga ke-16?</p>",
+                    options: {
+                        A: "Karena disebarkan melalui perdagangan, perkawinan, pendidikan pesantren, serta akulturasi kesenian lokal tanpa paksaan",
+                        B: "Karena kerajaan-kerajaan Nusantara menutup seluruh pelabuhan dagang dari kapal asing",
+                        C: "Karena para ulama melarang masyarakat menggunakan bahasa daerah dalam kehidupan sehari-hari",
+                        D: "Karena tidak ada interaksi sosial antara pedagang Muslim dan penduduk lokal"
+                    },
+                    answer: "A",
+                    explanation: "Islamisasi di Nusantara berlangsung secara damai dan bertahap melalui berbagai saluran budaya: perdagangan, perkawinan, tasawuf, pendidikan pesantren, dan kesenian lokal (seperti wayang dan gamelan)."
+                },
+                {
+                    id: 36, displayNo: "A.36", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan pernyataan berikut!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-half'>Pernyataan A</th><th class='col-half'>Pernyataan B</th></tr></thead><tbody>" +
+                        "<tr><td>Jatuhnya Malaka ke tangan Portugis pada tahun 1511 mendorong berkembangnya bandar dagang Islam baru seperti Aceh, Banten, dan Makassar.</td><td>Para pedagang Muslim mengalihkan jalur pelayaran mereka untuk menghindari monopoli perdagangan Portugis di Malaka.</td></tr>" +
+                        "</tbody></table></div><p>Berdasarkan pernyataan di atas, hubungan dua pernyataan yang tepat adalah ....</p>",
+                    options: {
+                        A: "pernyataan A benar, pernyataan B benar, dan ada hubungan",
+                        B: "pernyataan A benar, pernyataan B benar, tetapi tidak ada hubungan",
+                        C: "pernyataan A benar, pernyataan B salah",
+                        D: "pernyataan A salah, pernyataan B benar"
+                    },
+                    answer: "A",
+                    explanation: "Monopoli dan penaklukan Portugis di Malaka (1511) membuat pedagang Muslim mencari jalur alternatif lewat pantai barat Sumatra dan Selat Sunda (B), sehingga pelabuhan Aceh, Banten, dan Makassar tumbuh pesat (A)."
+                },
+                {
+                    id: 37, displayNo: "A.37", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Meskipun Politik Etis pada awalnya bertujuan mencetak tenaga kerja terdidik yang murah bagi pemerintah kolonial Belanda, program edukasi justru menjadi \"senjata makan tuan\" bagi penjajah karena ....</p>",
+                    options: {
+                        A: "melahirkan golongan terpelajar pribumi yang sadar akan nasib bangsanya dan mendirikan organisasi pergerakan nasional",
+                        B: "membuat seluruh rakyat Indonesia berhenti memperjuangkan kemerdekaan",
+                        C: "menyebabkan seluruh sekolah kolonial ditutup secara permanen pada tahun 1908",
+                        D: "menghapuskan seluruh pajak yang dibebankan kepada rakyat pribumi"
+                    },
+                    answer: "A",
+                    explanation: "Kaum terpelajar hasil pendidikan Politik Etis (seperti dr. Sutomo, Ki Hajar Dewantara, Soekarno, dan Hatta) menjadi pelopor kebangkitan nasional dan perjuangan kemerdekaan melalui organisasi modern."
+                },
+                {
+                    id: 38, displayNo: "A.38", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perhatikan tabel perbandingan perjuangan bangsa Indonesia sebelum dan sesudah tahun 1908!</p>" +
+                        "<div class='table-wrap'><table class='q-table'><thead><tr><th class='col-no'>No</th><th>Pernyataan</th></tr></thead><tbody>" +
+                        "<tr><td class='col-no'>1</td><td>Perjuangan sebelum 1908 umumnya bersifat kedaerahan dan sangat bergantung pada kharisma pemimpin lokal</td></tr>" +
+                        "<tr><td class='col-no'>2</td><td>Perjuangan sesudah 1908 mulai menggunakan organisasi modern yang terstruktur dan berwawasan kebangsaan</td></tr>" +
+                        "<tr><td class='col-no'>3</td><td>Sesudah tahun 1908, seluruh perjuangan kemerdekaan hanya dilakukan dengan perang senjata tanpa jalur diplomasi</td></tr>" +
+                        "<tr><td class='col-no'>4</td><td>Sumpah Pemuda 1928 memperkuat kesadaran persatuan nasional melampaui batas suku dan daerah</td></tr>" +
+                        "</tbody></table></div><p>Urutan Benar (B) dan Salah (S) pada tabel di atas adalah ....</p>",
+                    options: { A: "S-B-B-S", B: "B-S-B-B", C: "S-S-B-B", D: "B-B-S-B" },
+                    answer: "D",
+                    explanation: "Pernyataan 3 salah karena sesudah 1908 perjuangan justru banyak menempuh jalur organisasi, pendidikan, pers, dan diplomasi (tidak \"hanya\" perang senjata). Pernyataan 1, 2, dan 4 benar."
+                },
+                {
+                    id: 39, displayNo: "A.39", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perang Padri, Perang Diponegoro, dan Perang Aceh berlangsung heroik dan menguras kas Belanda, namun akhirnya berhasil dipatahkan oleh kolonial. Salah satu penyebab utamanya adalah ....</p>",
+                    options: {
+                        A: "perlawanan masih bersifat kedaerahan (belum serentak secara nasional) dan Belanda menerapkan politik adu domba (<em>devide et impera</em>) serta tipu muslihat",
+                        B: "rakyat Nusantara tidak mengenal kondisi medan geografis daerahnya sendiri",
+                        C: "Belanda tidak memiliki persenjataan modern maupun pasukan terlatih",
+                        D: "seluruh kerajaan di Nusantara saat itu sudah bersatu dalam satu komando nasional"
+                    },
+                    answer: "A",
+                    explanation: "Karena perlawanan dilakukan terpisah di masing-masing daerah, Belanda dapat memusatkan pasukan secara bergantian serta memanfaatkan politik devide et impera dan taktik benteng stelsel."
+                },
+                {
+                    id: 40, displayNo: "A.40", section: "A", type: "mcq", topic: "Sejarah",
+                    html: "<p>Perbedaan pendapat antara golongan muda dan golongan tua menjelang Proklamasi 17 Agustus 1945 pada dasarnya bukan mengenai tujuan kemerdekaan, melainkan mengenai ....</p>",
+                    options: {
+                        A: "apakah Indonesia perlu merdeka atau tetap berada di bawah kekuasaan Jepang",
+                        B: "waktu dan cara pelaksanaan proklamasi: golongan muda mendesak proklamasi segera tanpa campur tangan Jepang, sedangkan golongan tua ingin melalui rapat PPKI agar terhindar dari pertumpahan darah",
+                        C: "pemilihan ibu kota negara antara Yogyakarta dan Surabaya",
+                        D: "pemilihan lagu kebangsaan yang akan dinyanyikan saat upacara proklamasi"
+                    },
+                    answer: "B",
+                    explanation: "Kedua golongan sama-sama menginginkan kemerdekaan Indonesia. Golongan muda ingin proklamasi secepatnya atas kekuatan sendiri (bukan hadiah Jepang), sedangkan golongan tua bersikap hati-hati melalui PPKI agar tidak memicu bentrokan senjata dengan tentara Jepang."
+                },
+
+                // --- BAGIAN B: ISIAN SINGKAT HOTS (1-10) ---
+                {
+                    id: 41, displayNo: "B.1", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Fenomena memanasnya suhu permukaan laut di Samudra Pasifik bagian tengah dan timur yang berdampak pada kemarau panjang dan kekeringan di sebagian besar wilayah Indonesia disebut ....</p>",
+                    acceptedAnswers: ["el nino", "elnino", "el niño"],
+                    answerDisplay: "El Niño",
+                    explanation: "El Niño mengurangi pembentukan awan hujan di Indonesia sehingga memicu musim kemarau yang lebih panjang dan kering (kebalikannya adalah La Niña)."
+                },
+                {
+                    id: 42, displayNo: "B.2", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Garis khayal yang memisahkan wilayah persebaran fauna peralihan (bagian tengah) dengan wilayah fauna Australis (bagian timur) di Indonesia disebut garis ....</p>",
+                    acceptedAnswers: ["weber", "garis weber", "lydekker", "garis lydekker"],
+                    answerDisplay: "Weber (atau Lydekker)",
+                    explanation: "Garis Wallace memisahkan fauna Asiatis dan peralihan, sedangkan Garis Weber (serta Garis Lydekker) memisahkan wilayah fauna peralihan dan fauna Australis."
+                },
+                {
+                    id: 43, displayNo: "B.3", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Masuknya air laut yang asin ke lapisan air tanah di daratan pesisir akibat kerusakan mangrove atau penyedotan air tanah berlebihan disebut ....</p>",
+                    acceptedAnswers: ["intrusi", "intrusi air laut"],
+                    answerDisplay: "intrusi air laut",
+                    explanation: "Intrusi air laut membuat air sumur di wilayah pesisir menjadi payau/asin. Penanaman mangrove dan pengendalian penyedotan air tanah membantu mencegahnya."
+                },
+                {
+                    id: 44, displayNo: "B.4", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Cara penyelesaian konflik sosial dengan menghadirkan pihak ketiga yang bersikap netral sebagai penengah tanpa memaksa keputusan disebut ....</p>",
+                    acceptedAnswers: ["mediasi"],
+                    answerDisplay: "mediasi",
+                    explanation: "Mediasi melibatkan pihak ketiga (mediator) yang netral untuk membantu pihak-pihak yang berkonflik mencapai kesepakatan damai."
+                },
+                {
+                    id: 45, displayNo: "B.5", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu yang menyebabkan daya beli mata uang menurun disebut ....</p>",
+                    acceptedAnswers: ["inflasi"],
+                    answerDisplay: "inflasi",
+                    explanation: "Inflasi adalah kenaikan harga barang secara umum dan berkelanjutan; kebalikannya adalah deflasi."
+                },
+                {
+                    id: 46, displayNo: "B.6", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Kerja sama kawasan perdagangan bebas negara-negara anggota ASEAN yang bertujuan menurunkan tarif bea masuk antaranggota dikenal dengan singkatan ....</p>",
+                    acceptedAnswers: ["afta", "asean free trade area"],
+                    answerDisplay: "AFTA",
+                    explanation: "AFTA (ASEAN Free Trade Area) adalah kesepakatan perdagangan bebas untuk meningkatkan daya saing ekonomi kawasan ASEAN."
+                },
+                {
+                    id: 47, displayNo: "B.7", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Selat strategis di antara Pulau Sumatra dan Semenanjung Malaysia yang sejak masa Kerajaan Sriwijaya hingga kini menjadi jalur pelayaran internasional tersibuk adalah Selat ....</p>",
+                    acceptedAnswers: ["malaka", "selat malaka"],
+                    answerDisplay: "Malaka",
+                    explanation: "Selat Malaka menghubungkan Samudra Hindia dan Laut Tiongkok Selatan sehingga sangat strategis bagi perdagangan internasional sejak era Sriwijaya."
+                },
+                {
+                    id: 48, displayNo: "B.8", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Politik adu domba yang sering digunakan VOC dan pemerintah kolonial Belanda untuk memecah belah kerajaan-kerajaan di Nusantara dikenal dengan istilah bahasa Latin ....</p>",
+                    acceptedAnswers: ["devide et impera", "divide et impera"],
+                    answerDisplay: "devide et impera",
+                    explanation: "Devide et impera berarti pecah belah dan kuasai, yaitu strategi kolonial mengadu domba antar-penguasa lokal agar mudah ditaklukkan."
+                },
+                {
+                    id: 49, displayNo: "B.9", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Taktik perang yang diterapkan Jenderal De Kock dengan membangun banyak benteng kecil saling terhubung untuk mempersempit ruang gerak pasukan Pangeran Diponegoro disebut ....</p>",
+                    acceptedAnswers: ["benteng stelsel", "stelsel benteng"],
+                    answerDisplay: "benteng stelsel",
+                    explanation: "Benteng stelsel diterapkan Belanda pada Perang Diponegoro (1825–1830) untuk mengepung dan mempersempit wilayah gerilya pasukan Diponegoro."
+                },
+                {
+                    id: 50, displayNo: "B.10", section: "B", type: "short", topic: "Isian Singkat",
+                    html: "<p>Sidang PPKI tanggal 18 Agustus 1945 mengesahkan UUD 1945, sedangkan rancangan dasar negara (Pancasila) dan batang tubuh UUD sebelumnya dirumuskan dalam sidang lembaga ....</p>",
+                    acceptedAnswers: ["bpupki", "bpupk", "dokuritsu junbi cosakai", "dokuritsu junbi chosakai"],
+                    answerDisplay: "BPUPKI",
+                    explanation: "BPUPKI (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia) merumuskan dasar negara dan rancangan UUD pada Mei–Juli 1945 sebelum disahkan PPKI pada 18 Agustus 1945."
+                }
             ]
         };
 
-        var QUESTIONS = QUESTION_PACKS.paket2;
+        var QUESTIONS = QUESTION_PACKS.paket3;
 
         // =========================================================================
         // 2. STATE & ELEMEN DOM
@@ -2626,8 +3200,8 @@
 
         var state = {
             studentName: "",
-            packKey: "paket2",
-            packTitle: PACK_LABELS.paket2,
+            packKey: "paket3",
+            packTitle: PACK_LABELS.paket3,
             currentIndex: 0,
             answers: {},
             flagged: {},
@@ -2790,8 +3364,8 @@
         // =========================================================================
         function startExam(name, packKey) {
             state.studentName = name.trim();
-            state.packKey = QUESTION_PACKS[packKey] ? packKey : "paket2";
-            state.packTitle = PACK_LABELS[state.packKey] || "Paket 2 (Alternatif)";
+            state.packKey = QUESTION_PACKS[packKey] ? packKey : "paket3";
+            state.packTitle = PACK_LABELS[state.packKey] || "Paket 3 (HOTS)";
             QUESTIONS = QUESTION_PACKS[state.packKey];
             state.currentIndex = 0;
             state.answers = {};
@@ -3232,7 +3806,7 @@
         // =========================================================================
         el.btnStartExam.addEventListener("click", function () {
             var name = String(el.inputName.value || "").trim();
-            var packKey = el.inputPack ? el.inputPack.value : "paket2";
+            var packKey = el.inputPack ? el.inputPack.value : "paket3";
             if (!name) {
                 showModal({
                     title: "Pilih Nama Siswa",
